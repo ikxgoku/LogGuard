@@ -26,7 +26,7 @@ LogGuard ayuda a revisar dos situaciones distintas. **Seguridad de mi PC** busca
 
 ## Abrir modo PC en Windows
 
-1. Compila la aplicación como se indica más abajo. Abre `bin\Release\LogGuard.exe` con doble clic.
+1. [Descarga la versión de prueba](https://github.com/ikxgoku/LogGuard/releases/download/v0.3.1/LogGuard-Windows-0.2.zip), extrae el ZIP y abre `LogGuard.exe`. Si prefieres compilarla, sigue las instrucciones de abajo y abre `bin\Release\LogGuard.exe`.
 2. Elige **Abrir modo PC** y pulsa **Analizar mi PC** para consultar las últimas 24 horas con tus permisos actuales.
 3. Revisa las alertas con las flechas. En **Ver eventos** puedes escribir una IP o una cuenta para filtrar la tabla. La búsqueda solo cambia la tabla.
 4. Usa **Guardar informe** para exportar el resumen del análisis completo como TXT o JSON. Elige una carpeta privada. Las horas del TXT y la interfaz son locales. El JSON usa UTC.

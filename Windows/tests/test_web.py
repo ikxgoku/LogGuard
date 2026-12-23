@@ -30,6 +30,39 @@ class LogGuardWeb(unittest.TestCase):
         cls.browser = runtime.chromium.launch(executable_path=shutil.which("chromium"))
         cls.addClassCleanup(cls.browser.close)
 
+    def test_workshop_examples(self):
+        # Reproduce the three comparisons in docs/workshop without real inputs.
+        cases = [
+            ("192.0.2.15", 6, 1, 0),
+            ("198.51.100.8", 7, 0, 1),
+            ("203.0.113.77", 0, 0, 0),
+        ]
+        for edition in ("LogGuard-EN.html", "LogGuard-Modos.html"):
+            with self.subTest(edition=edition), self.browser.new_context(offline=True) as context:
+                page = context.new_page()
+                page.set_default_timeout(5000)
+                page.set_content((PROJECT.parent / edition).read_text(encoding="utf-8"))
+                find = page.locator
+                find("#pcMode").click()
+                find("#demo").click()
+                for source, total, high, medium in cases:
+                    find("#ip").fill(source)
+                    expect(find("#total")).to_have_text(str(total))
+                    expect(find("#highCount")).to_have_text(str(high))
+                    expect(find("#midCount")).to_have_text(str(medium))
+                    if not total:
+                        expect(find("#view")).to_be_disabled()
+                        expect(find("#save")).to_be_disabled()
+                        continue
+                    find("#view").click()
+                    expect(find("#rows tr")).to_have_count(total)
+                    if high:
+                        expect(find("#rows tr").nth(4)).to_contain_text("10:03:45")
+                        expect(find("#rows tr").nth(5)).to_contain_text("10:04:10")
+                    else:
+                        expect(find("#rows tr").filter(has_text="omar")).to_have_count(2)
+                    page.keyboard.press("Escape")
+
     def test_ordenador_y_movil(self):
         for width, height in [(1280, 900), (390, 844)]:
             with self.subTest(width=width):
