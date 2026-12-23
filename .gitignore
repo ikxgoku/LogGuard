@@ -32,3 +32,4 @@ LogGuard-*.txt
 LogGuard-[0-9]*.html
 .DS_Store
 .vs/
+/dist/

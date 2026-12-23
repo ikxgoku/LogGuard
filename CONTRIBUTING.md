@@ -42,3 +42,9 @@ For desktop builds and the C# checks, see the [Windows instructions](Windows/REA
 ## Pull requests
 
 Explain the behavior change, include a reproducible check, and note any coverage limitations. For a web change, include the two rebuilt HTML files. Check that your staged diff contains no personal data. Review the [privacy guidelines](SECURITY.md) before attaching images.
+
+## Release packaging
+
+On Windows, build the Release configuration before running `python tools/package_release.py`. It creates two ZIP files and a checksum list under `dist/`. The source tree does not include built executables. Review the archive contents and keep Windows protections enabled for unsigned builds.
+
+Normal pushes and pull requests run read-only checks. Publishing requires a manual run of **Checks** on `main` with the publish option selected. Both test jobs must pass. Only the release job can write to the repository. It verifies the archives and tags the exact commit tested. For a future version, update the version numbers, filenames and release notes together.
