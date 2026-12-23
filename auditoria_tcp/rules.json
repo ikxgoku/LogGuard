@@ -1,0 +1,8 @@
+{
+  "3000": {
+    "expected_scope": "localhost"
+  },
+  "5432": {
+    "expected_scope": "localhost"
+  }
+}

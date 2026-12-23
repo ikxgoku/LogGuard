@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'; font-src 'none'; img-src 'none'; script-src-attr 'none'; style-src-attr 'none'; script-src 'sha256-Q6Gv9NTxnD+nsUMlHMK7BygJIR/Pca9WrVToxZRVgGI='; style-src 'sha256-cf+B3okI1bwDko8nmQ57AQEsyq0prqNAI/pijuc/qU8=' 'sha256-ndkHPE1ONO9Y/+9ccJzasqAViAQrttjwDaFwZdBzOfI=' 'sha256-T3iHHDKGteP/gyQB0kksg1Ij6HjYcyaNSnWBwRi1TZ0='">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>LogGuard · Intentos de acceso</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1524;color:#eff6ff;font:16px/1.5 "Segoe UI",Arial,sans-serif;--cyan:#49d7e6;--gold:#ffc253;--red:#ff7979;--dim:#adc1d8;color-scheme:dark}
+main{width:min(90%,990px);margin:clamp(24px,5vh,64px) auto}
+header,nav,.brand,button,summary,footer,.ends,.head{display:flex;align-items:center;gap:10px}
+header,.ends,.head{justify-content:space-between}
+.brand{font-size:23px;font-weight:750;letter-spacing:-.8px;color:var(--cyan)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:30px;height:34px}
+button{cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;padding:11px 17px;border:1px solid #36506b;color:inherit;background:transparent;border-radius:8px}
+.primary{background:var(--cyan);color:#071a27;border-color:transparent}
+button:hover{background:#25405c}.primary:hover{background:#8cecf5}
+h1{font-size:clamp(30px,4vw,39px);letter-spacing:-1.3px;margin:38px 0 26px;line-height:1.2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:25px;color:var(--dim)}
+.stats div{border-top:3px solid var(--cyan);padding-top:13px}
+.stats div:nth-child(2){border-color:var(--red)}.stats div:last-child{border-color:var(--gold)}
+strong{display:block;font-size:37px;line-height:1.22;color:#eff6ff;letter-spacing:-1px}
+details,.empty{background:#14253b;border:1px solid #1d334c;border-radius:12px;margin-bottom:18px}
+details[open]{border-color:#386993}
+summary{cursor:pointer;padding:21px 25px;font-size:17px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";margin-left:auto;width:8px;height:8px;flex:none;border:solid #adc1d8;border-width:0 2px 2px 0;transform:rotate(45deg)}
+[open] summary:after{transform:rotate(225deg)}
+summary b{color:var(--gold);font-size:14px;letter-spacing:.6px}
+.high summary b{color:var(--red)}
+.body{padding:0 25px 23px;color:#c4d5e9}
+.line{position:relative;height:2px;margin:32px 8px 19px;background:#46617e}
+i{position:absolute;background:var(--gold);width:15px;height:15px;border-radius:50%;transform:translate(-50%,-46%);box-shadow:0 0 0 3px #14253b}
+i.success{border-radius:3px;background:var(--red)}
+.ends,footer{font-size:14px;color:var(--dim)}
+.ends span:last-child{text-align:right}
+.advice{margin-top:23px;color:#eef6ff;font-size:15px}
+.advice b,footer svg,.empty{color:var(--cyan)}
+footer{margin-top:28px}footer svg{flex:none}
+dialog{background:#132338;color:inherit;border:1px solid #395671;border-radius:15px;width:min(94%,650px);padding:22px;max-height:85vh}
+dialog::backdrop{background:#030912c9}h2{margin:0;font-size:21px}
+dialog p{color:var(--dim)}dialog button{margin:8px 0}.option{width:100%;justify-content:space-between}
+.scroll{overflow:auto;max-height:48vh}table{width:100%;text-align:left;font-size:14px;border-collapse:collapse}th,td{padding:9px;border-bottom:1px solid #30465e}th{position:sticky;top:0;background:#162a43}.empty{padding:24px}
+@media(max-width:620px){header{align-items:start;flex-direction:column;gap:20px}nav{width:100%}nav button{flex:1;justify-content:center;font-size:13px;padding:10px 4px;gap:5px}h1{margin:26px 0 20px}.stats{font-size:13px;gap:10px}strong{font-size:29px}summary{padding:16px;font-size:15px;align-items:baseline}summary b{font-size:12px}.body{padding:0 16px 18px;font-size:14px}.ends,footer{font-size:12px}.advice{font-size:14px}i{width:11px;height:11px}.line{margin-top:23px}footer{align-items:start}}
+</style>
+<main>
+<header><div class="brand"><svg viewBox="0 0 28 32"><path d="M14 2 26 6v9q0 9-12 15Q2 24 2 15V6Z"/><path d="M7 16h4l2-6 3 11 2-5h3"/></svg>LogGuard</div>
+<nav>
+<button id="demo">Ver ejemplo</button>
+<button class="primary" id="open">Cargar registros</button>
+</nav></header>
+<style>
+#filter{background:#14253b;padding:20px;border-radius:12px;margin-top:26px}
+.bar{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+input,select{font:inherit;color:inherit;background:#0b1524;border:1px solid #36506b;padding:10px;border-radius:7px;max-width:100%}
+#ip{flex:1;min-width:150px}
+small,#source{color:var(--dim)}#source{margin-top:15px;color:var(--cyan)}
+#err{color:var(--gold)}body{overflow-wrap:anywhere}h1{margin-top:16px}
+textarea{width:100%;height:120px;background:#0b1524;color:white}
+</style>
+
+<style>
+[hidden]{display:none!important} .brand small{color:#a4b9d2;font:12px system-ui;letter-spacing:.2px}
+h1{margin-bottom:14px;font-size:clamp(28px,4vw,37px);letter-spacing:-1px}
+p{color:var(--dim);margin:8px 0 18px}
+.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:bold;color:var(--cyan);margin:40px 0 8px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+.choice{display:block;text-align:left;background:#132339;padding:24px;border:1px solid #29415e;border-radius:12px;font-size:19px}
+.choice span{font-size:14px;display:block;color:var(--dim);font-weight:400;margin:8px 0 20px}
+.choice small{font-size:14px;color:var(--cyan)}
+#win svg{fill:currentColor;stroke:none}
+.choice svg{display:block;margin-bottom:18px;width:28px;height:28px;color:var(--cyan)}
+code,pre{color:#c7f7ff;background:#0a1422;padding:2px 6px;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px}
+.summary{color:var(--dim);font-size:14px;margin:6px 0 20px}
+#source{margin:32px 0 8px;font-size:14px;font-weight:bold}
+#info,#message,#warning{color:var(--gold)}
+#message:not(:empty){margin:24px 0}
+#filter{padding:14px 18px;margin:18px 0}
+#filter label{font-weight:600;font-size:14px}
+#filter input{flex:1 1 230px;width:100%}
+#filter select{font-size:14px}
+#filter small{display:block}
+button:disabled{opacity:.5;cursor:default}
+#reports{width:min(94%,900px)}
+#fileInput{width:100%;margin-bottom:16px}
+#paste{margin-top:10px;padding:10px;height:100px}
+#pasteBox{padding:10px 16px}
+#pasteBox summary{padding:8px 0;font-size:15px}
+li{margin:10px 0;color:#d0deec}
+ol{padding-left:22px}
+#examples .bar button{flex-grow:1}
+#hint{background:#102239;padding:16px 20px;border-radius:10px;margin:24px 0;font-size:15px}
+#hint b{color:#ecf4fc}
+footer{border-top:1px solid #253c54;padding:18px 0}
+#cards .body{font-size:15px}
+#result{margin-top:25px}
+#result>.bar{margin:20px 0}#cards:not(:empty){color:#c7d8eb}
+#mode{min-width:108px}
+@media(max-width:620px){.choices{grid-template-columns:1fr;gap:10px}.choice{padding:15px}.choice svg{float:left;margin:0 14px 0 0}.choice span{margin:8px 0}.eyebrow{margin-top:25px}#filter{padding:12px}.bar button{flex:1}.ends{display:block}.ends span{display:block}.ends span:last-child{text-align:left}.stats{gap:8px}.head{align-items:start}}
+</style>
+<div role="alert" id="message"></div>
+<section id="start">
+<div class="eyebrow">SEGURIDAD DE LA CUENTA</div>
+<h1>¿Han intentado entrar en tu equipo?</h1>
+<p>Revisa posibles intentos de fuerza bruta en el historial de inicios de sesión. Elige tu sistema para cargar registros o ejecuta <b>Revisar.py</b> del ZIP para consultar las últimas 24 horas.</p>
+<div class="choices">
+<button class="choice" id="win"><svg viewBox="0 0 24 24"><path d="M1 4l9-1v8H1zm11-1.3L23 1v10H12zM1 13h9v8l-9-1zm11 0h11v10l-11-1.7z"/></svg>Windows 10 y 11<span>Registro de seguridad · Eventos 4625 y 4624</span><small>Cómo obtener los registros →</small></button>
+<button class="choice" id="linux"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="22" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg>Linux<span>Accesos por SSH · Registros de OpenSSH</span><small>Cómo obtener los registros →</small></button>
+</div>
+<p id="hint"><b>Sin registros cargados.</b> Tu IP pública no contiene un historial de accesos. Para revisar tu equipo, carga sus registros y deja el filtro vacío. La IP de origen suele ser la del dispositivo que intentó conectarse.</p>
+</section>
+<section id="result" hidden>
+<div id="source"></div>
+<div id="info"></div>
+<div id="filter" role="search">
+<label for="ip">Filtrar los registros por IP (opcional)</label>
+<div class="bar"><select aria-label="Tipo de IP" id="mode"><option>Origen</option><option>Destino</option></select>
+<input id="ip" type="search" placeholder="Todas las direcciones" maxlength="45" spellcheck="false" autocomplete="off">
+<button type="button" id="resetIP">Ver todas</button></div>
+<small>Busca la IP desde la que se intentó entrar. Deja el campo vacío para ver todos los orígenes.</small>
+</div>
+<div aria-live="polite"><h1 id="titleText"></h1><div class="summary" id="range"></div>
+<div class="stats"><div><strong id="total">0</strong>Eventos analizados</div><div><strong id="highCount">0</strong>Riesgo alto</div><div><strong id="midCount">0</strong>Riesgo medio</div></div></div>
+<div id="cards"></div>
+<div class="bar"><button id="view">Ver eventos</button><button id="save">Guardar reporte JSON</button><button id="clear">Volver al inicio</button></div>
+</section>
+<p class="summary">LogGuard busca 5 fallos en 5 minutos para la misma cuenta, origen y equipo. Si se registra un acceso exitoso en los 5 minutos siguientes al último fallo, el riesgo sube a alto. Una alerta no confirma una intrusión ni identifica a una persona.</p>
+<footer><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>El análisis se realiza en tu navegador. Si exportas un informe, guárdalo en una carpeta privada sin sincronización.</footer>
+</main>
+<dialog id="pick"><div class="head"><h2>Registros de acceso</h2><button class="close" aria-label="Cerrar">✕</button></div>
+<div id="guideWin" hidden>
+<h3>Windows · Visor de eventos</h3>
+<ol><li>Abre el <b>Visor de eventos</b> y entra en <b>Registros de Windows → Seguridad</b>. Necesitas permiso de lectura.</li>
+<li>Elige <b>Filtrar registro actual</b>. Selecciona las últimas 24 horas y escribe <code>4624,4625</code> en el campo de identificadores.</li>
+<li>Guarda el registro filtrado como <b>XML</b> en una carpeta privada. Si solo aparece EVTX, selecciona los eventos filtrados y usa <b>Guardar eventos seleccionados como…</b> con el tipo XML.</li>
+<li>Abre el XML aquí. Si falta actividad, comprueba si el equipo registra los intentos fallidos. El historial depende de la auditoría y de cuánto tiempo se conservan los eventos.</li></ol></div>
+<div id="guideLinux" hidden>
+<h3>Linux · SSH</h3>
+<p>Si tienes permiso para consultar el diario del sistema, ejecuta esta consulta de solo lectura en la terminal y pega el resultado abajo.</p>
+<pre>journalctl --since "24 hours ago" --utc --no-pager -o short-iso -t sshd -t sshd-session</pre>
+<p>Se reconocen líneas de OpenSSH con fecha ISO y zona horaria. Si tu sistema usa archivos, puedes cargar un auth.log con ese formato. Solo se revisan accesos SSH.</p></div>
+<p>Abre un XML de seguridad, un registro SSH o un CSV de LogGuard. Máximo 32 MB. Usa datos propios o autorizados.</p>
+<input aria-label="Archivo local" type="file" id="fileInput" accept=".csv,.txt,.log,.xml,.evtx">
+<details id="pasteBox"><summary>Pegar registros</summary>
+<small>En CSV usa hora UTC y FAILED o SUCCESS. La columna final destination_ip es opcional.</small>
+<textarea autocomplete="off" autocorrect="off" id="paste" aria-label="Registros" spellcheck="false" placeholder="timestamp,ip,username,status
+2026-07-15T10:00:01Z,192.0.2.15,demo,FAILED"></textarea>
+<button class="primary" id="loadText">Revisar texto</button></details>
+<div role="alert" id="warning"></div>
+<div id="examples"><h3>Ejemplos ficticios</h3><div class="bar" id="options"></div></div>
+</dialog>
+<dialog id="reports"><div class="head"><h2>Eventos de acceso</h2><button aria-label="Cerrar" class="close">✕</button></div><p id="caption"></p><div class="scroll"><table><thead><tr><th>Hora UTC</th><th>Origen</th><th>Equipo</th><th>Cuenta</th><th>Resultado</th><th>Tipo</th></tr></thead><tbody id="rows"></tbody></table></div><button id="more">Mostrar más</button></dialog>
+<script id="local" type="application/json">null</script>
+
+<script>
+const samples={"normal.log": [["2026-07-15T08:00:00Z", "192.0.2.10", "ana", "SUCCESS"], ["2026-07-15T08:15:00Z", "192.0.2.20", "carlos", "FAILED"], ["2026-07-15T08:15:30Z", "192.0.2.20", "carlos", "SUCCESS"], ["2026-07-15T09:30:00Z", "192.0.2.30", "maria", "SUCCESS"]], "mixed.log": [["2026-07-15T11:00:00Z", "198.51.100.8", "luz", "FAILED"], ["2026-07-15T11:00:15Z", "198.51.100.8", "omar", "SUCCESS"], ["2026-07-15T11:01:00Z", "198.51.100.8", "luz", "FAILED"], ["2026-07-15T11:02:00Z", "198.51.100.8", "luz", "FAILED"], ["2026-07-15T11:03:00Z", "198.51.100.8", "luz", "FAILED"], ["2026-07-15T11:03:30Z", "198.51.100.9", "luz", "SUCCESS"], ["2026-07-15T11:05:00Z", "198.51.100.8", "luz", "FAILED"], ["2026-07-15T11:05:15Z", "198.51.100.8", "omar", "SUCCESS"], ["2026-07-15T11:05:30Z", "198.51.100.9", "luz", "SUCCESS"]], "suspicious.log": [["2026-07-15T10:00:01Z", "192.0.2.15", "demo", "FAILED"], ["2026-07-15T10:00:25Z", "192.0.2.15", "demo", "FAILED"], ["2026-07-15T10:01:12Z", "192.0.2.15", "demo", "FAILED"], ["2026-07-15T10:02:30Z", "192.0.2.15", "demo", "FAILED"], ["2026-07-15T10:03:45Z", "192.0.2.15", "demo", "FAILED"], ["2026-07-15T10:04:10Z", "192.0.2.15", "demo", "SUCCESS"]]};
+const all='Todos los ejemplos';
+
+const $=id=>document.getElementById(id);
+function address(v){
+ if(/^([0-9]{1,3}\.){3}[0-9]{1,3}$/.test(v)&&v.split('.').every(x=>Number(x)<=255&&String(Number(x))===x))return v;
+ if(v&&v.includes(':')&&/^[a-fA-F0-9:.]+$/.test(v)){
+  try{const h=new URL('http://['+v+']/').hostname.slice(1,-1);if(h.startsWith('::ffff:')&&h.split(':').length===5){const parts=h.split(':').slice(-2).map(x=>parseInt(x,16));return parts.flatMap(n=>[n>>8,n&255]).join('.')}return h}catch{}
+ }
+ return '';
+}
+function detect(events){
+ const groups=new Map(),alerts=[];
+ for(const event of events){
+ const [t,ip,user,status,d]=event,key=JSON.stringify([ip,user,d,event[5]||""]),now=Date.parse(t);
+ let g=groups.get(key)||{recent:[]};
+ if(g.last!==undefined&&now-g.last>300000)g={recent:[]};
+ if(status==='SUCCESS'){
+ if(g.alert)g.alert.success=event;
+ groups.delete(key);continue;
+ }
+ g.last=now;
+ if(g.alert){g.alert.events.push(event);g.alert.count++;g.alert.last=event}
+ else{
+ g.recent=g.recent.filter(r=>now-Date.parse(r[0])<=300000);
+ g.recent.push(event);
+ if(g.recent.length===5){g.alert={events:g.recent,first:g.recent[0],last:event,count:5};alerts.push(g.alert)}
+ }
+ groups.set(key,g);
+ }
+ return alerts.sort((a,b)=>Number(!!b.success)-Number(!!a.success));
+}
+let data=[],visible=[],alerts=[],source='',note='',query='',demo=false;
+const limit=32*1024*1024;
+const localOrigin='Acceso local sin IP de origen';
+function timeUTC(raw){
+ const t=(raw||'').replace(/(\.\d{3})\d+/,'$1').replace(/([+-]\d\d)(\d\d)$/,'$1:$2');
+ if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(t))return '';
+ const ms=Date.parse(t);
+ if(!Number.isFinite(ms)||new Date(t.slice(0,19)+'Z').toISOString().slice(0,19)!==t.slice(0,19))return '';
+ return new Date(ms).toISOString();
+}
+function readWindows(text,add){
+ if(/<!DOCTYPE|<!ENTITY/i.test(text))throw Error('El XML no puede contener declaraciones de entidades.');
+ const doc=new DOMParser().parseFromString(text,'application/xml');
+ if(doc.querySelector('parsererror'))throw Error('XML no válido. Exporta los eventos de Seguridad en un único archivo XML.');
+ const nodes=doc.getElementsByTagNameNS('*','Event');
+ if(!nodes.length)throw Error('No hay eventos de Windows en el XML.');
+ const types={2:'Interactivo',3:'Red',7:'Desbloqueo',8:'Red',10:'Remoto',11:'Interactivo en caché',12:'Remoto en caché',13:'Desbloqueo en caché'};
+ for(const e of nodes){
+  const get=n=>e.getElementsByTagNameNS('*',n)[0];
+  const val=n=>get(n)?.textContent.trim()||'';
+  const id=val('EventID'),host=val('Computer'),rid=val('EventRecordID');
+  const f=Object.create(null);
+  for(const d of e.getElementsByTagNameNS('*','Data'))f[d.getAttribute('Name')]=d.textContent.trim();
+  const type=f.LogonType, user=f.TargetUserName;
+  let ip=address(f.IpAddress);
+  if(!ip&&['2','7','11','13'].includes(type)&&['-','',undefined].includes(f.IpAddress))ip=localOrigin;
+  const when=timeUTC(get('TimeCreated')?.getAttribute('SystemTime'));
+  if(!['4624','4625'].includes(id)||!Object.hasOwn(types,type)||!user||user==='-'||!ip||!when||!host||
+     (val('Channel')&&val('Channel')!=='Security')){add(null);continue}
+  const domain=f.TargetDomainName&&f.TargetDomainName!=='-'?f.TargetDomainName+'\\':'';
+  add([when,ip,(domain+user).toLowerCase(),id==='4625'?'FAILED':'SUCCESS','',host,types[type]+' · '+id,rid]);
+ }
+}
+function readSSH(lines,add){
+ for(const line of lines){
+  if(!line.trim())continue;
+  const m=line.match(/^(\S+)\s+(\S+)\s+sshd(?:-session|-auth)?(?:\[\d+\])?:\s+(Failed|Accepted) (?:password|publickey|keyboard-interactive(?:\/pam)?|none) for (?:invalid user )?(\S+) from (\S+) port \d+\b/);
+  if(!m||!timeUTC(m[1])||!address(m[5])){add(null);continue}
+  add([timeUTC(m[1]),address(m[5]),m[4],m[3]==='Failed'?'FAILED':'SUCCESS','',m[2],'SSH',line]);
+ }
+}
+function readCSV(lines,add){
+ const head=lines.shift().trim(),base='timestamp,ip,username,status';
+ if(![base,base+',destination_ip'].includes(head))throw Error('Revisa la cabecera CSV. Usa timestamp,ip,username,status y, opcionalmente, destination_ip.');
+ for(const line of lines){
+  if(!line.trim())continue;
+  const row=line.split(',').map(x=>x.trim());
+  const [t,ip,u,status,d]=row;
+  if(row.length!==head.split(',').length||!timeUTC(t)||!address(ip)||!u||u.length>200||!['FAILED','SUCCESS'].includes(status)||(row.length===5&&!address(d))){add(null);continue}
+  add([timeUTC(t),address(ip),u,status,address(d),'','CSV']);
+ }
+}
+function parse(text,name,extra=''){
+ text=text.trim();
+ if(!text)throw Error('El registro está vacío. No se puede evaluar la actividad.');
+ if(text.length>limit)throw Error('Usa un archivo de hasta 32 MB o acorta el intervalo.');
+ const events=[],seen=new Set();
+ let ignored=0,duplicate=0,kind;
+ function add(row){
+  if(!row){ignored++;return}
+  const key=JSON.stringify(row);
+  if(seen.has(key)){duplicate++;return}
+  seen.add(key);events.push(row.slice(0,7));
+ }
+ if(text.startsWith('<')){kind='Windows';readWindows(text,add)}
+ else if(text.startsWith('timestamp,')){kind='CSV';readCSV(text.split(/\r?\n/),add)}
+ else{kind='Linux · SSH';readSSH(text.split(/\r?\n/),add)}
+ if(!events.length)throw Error('Sin registros compatibles. Revisa el formato, el periodo y los permisos. Se admite XML de Seguridad de Windows, SSH con fechas ISO y zona horaria o CSV de LogGuard. No se puede descartar actividad.');
+ const notes=[extra];
+ if(ignored)notes.push('Entradas excluidas por tipo, formato o datos incompletos: '+ignored+'.');
+ if(duplicate)notes.push('Duplicados omitidos: '+duplicate+'.');
+ if(!events.some(r=>r[3]==='FAILED'))notes.push('No hay fallos visibles. Comprueba que el sistema registre los accesos fallidos.');
+ const example=kind==='CSV'&&Object.values(samples).some(rows=>rows.length===events.length&&rows.every((row,i)=>row.every((v,j)=>j===0?timeUTC(v)===events[i][0]:v===events[i][j])));
+ load(kind+' · '+name,events,notes.filter(Boolean).join(' '),example);
+}
+function load(name,events,notes,example){
+ data=events.slice().sort((a,b)=>Date.parse(a[0])-Date.parse(b[0]));
+ source=name;note=notes;demo=example;
+ $('source').textContent=(demo?'EJEMPLO FICTICIO · ':'REGISTRO CARGADO · ')+name;
+ $('info').textContent=demo?'Los resultados son de prueba. Carga los registros de tu equipo para revisarlo.':notes;
+ $('message').textContent='';$('warning').textContent='';$('paste').value='';
+ $('mode').options[1].disabled=!data[0][4];
+ $('mode').selectedIndex=0;$('ip').value='';
+ $('pick').close();$('start').hidden=true;$('result').hidden=false;
+ render();window.scrollTo(0,0);
+}
+const pretty=t=>t.slice(0,19).replace('T',' ');
+function showAlert(a,index){
+ const {first,last,count,success,events}=a;
+ const el=document.createElement('details');el.open=index===0;el.className=success?'high':'';
+ el.innerHTML='<summary><b></b><span></span></summary><div class="body"><div></div><div class="line"></div><div class="ends"><span></span><span></span></div><div class="advice"></div></div>';
+ const set=(sel,text)=>el.querySelector(sel).textContent=text;
+ set('b',success?'ALTO':'MEDIO');
+ set('summary span',success?'Posible fuerza bruta seguida de un acceso':'Posible intento de fuerza bruta');
+ const target=first[4]||first[5];
+ set('.body div',first[1]+(target?' → '+target:'')+' · Cuenta '+first[2]+' · '+count+' fallos'+(success?' y un acceso exitoso.':' sin éxito posterior asociado.'));
+ const line=el.querySelector('.line'),end=success||last;
+ const span=Date.parse(end[0])-Date.parse(first[0]);
+ const points=success?[...events,success]:events;
+ points.forEach((r,i)=>{
+  if(i>0&&i<count-1&&i%Math.ceil(count/80))return;
+  const mark=document.createElement('i');
+  mark.style.left=(span?100*(Date.parse(r[0])-Date.parse(first[0]))/span:100*i/(points.length-1))+'%';
+  if(r===success)mark.className='success';
+  mark.title=r[0]+' · '+(r===success?'Acceso':'Fallo');
+  line.append(mark);
+ });
+ set('.ends span',pretty(first[0])+' UTC · Primer fallo');
+ set('.ends span:last-child',pretty(end[0])+' UTC · '+(success?'Acceso':'Último fallo'));
+ set('.advice',success?'Comprueba si reconoces el acceso. Si lo desconoces, revisa las sesiones y cambia la contraseña desde un equipo de confianza.':'Comprueba si olvidaste la contraseña o si una aplicación usa una clave antigua. Revisa los eventos de la cuenta.');
+ $('cards').append(el);
+}
+function render(){
+ const raw=$('ip').value.trim(),q=address(raw),dest=$('mode').selectedIndex===1;
+ const invalid=raw&&!q;
+ visible=invalid?[]:data.filter(r=>!q||r[dest?4:1]===q);
+ query=raw?((dest?'Destino ':'Origen ')+raw):'Todos los orígenes';
+ alerts=detect(visible);
+ const high=alerts.filter(a=>a.success).length;
+ const fails=visible.filter(r=>r[3]==='FAILED').length;
+ $('total').textContent=visible.length;$('highCount').textContent=high;$('midCount').textContent=alerts.length-high;
+ $('titleText').textContent=invalid?'IP incompleta o incorrecta':!visible.length?'Sin datos para esta IP':alerts.length?'Revisa '+alerts.length+(alerts.length===1?' alerta':' alertas'):'Sin alertas por fuerza bruta';
+ $('range').textContent=visible.length?query+' · '+fails+(fails===1?' fallo · ':' fallos · ')+(visible.length-fails)+(visible.length-fails===1?' acceso · ':' accesos · ')+pretty(visible[0][0])+' a '+pretty(visible.at(-1)[0])+' UTC':query;
+ $('view').disabled=$('save').disabled=!visible.length;
+ $('cards').replaceChildren();
+ if(!alerts.length)$('cards').textContent=invalid?'Escribe una IPv4 o IPv6 completa.':!visible.length?'La dirección no aparece en esta selección. Esto no descarta intentos de acceso. Pulsa «Ver todas» para revisar otros orígenes.':'No se alcanzó el umbral en estos registros. Esto no garantiza que el equipo esté libre de intrusiones.';
+ alerts.slice(0,100).forEach(showAlert);
+ if(alerts.length>100)$('cards').append('Se muestran 100 alertas. El reporte incluye todas.');
+}
+let fileRevision=0;
+function clearData(){
+ fileRevision++;
+ $('paste').value='';$('fileInput').value='';
+ $('titleText').textContent='';$('warning').textContent='';
+ for(const id of ['total','highCount','midCount'])$(id).textContent='0';
+ data=[];visible=[];alerts=[];source=note=query='';demo=false;
+ $('cards').replaceChildren();$('rows').replaceChildren();$('result').hidden=true;$('start').hidden=false;
+ for(const id of ['message','source','caption','range','info'])$(id).textContent='';
+ $('ip').value='';window.scrollTo(0,0);
+}
+function openFile(system){
+ $('guideWin').hidden=system!=='win';$('guideLinux').hidden=system!=='linux';
+ $('pasteBox').open=system==='linux';$('warning').textContent='';
+ $('pick').showModal();$('pick').scrollTop=0;
+}
+for(const id of ['win','linux','open'])$(id).onclick=()=>openFile(id);
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('pick').onclose=()=>{fileRevision++;$('paste').value=''};
+function failed(e){
+ clearData();$('warning').textContent=e.message;$('message').textContent=e.message;
+ if($('pick').open)$('warning').scrollIntoView({block:'nearest'});
+}
+$('fileInput').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';
+ const revision=++fileRevision;
+ try{
+  if(f.size>limit)throw Error('Elige un registro de hasta 32 MB.');
+  if(/\.evtx$/i.test(f.name))throw Error('Exporta los eventos como XML en el Visor de eventos. EVTX es un formato binario.');
+  const b=new Uint8Array(await f.arrayBuffer());
+  if(revision!==fileRevision||!$('pick').open)return;
+  const encoding=b[0]===255&&b[1]===254||b[1]===0?'utf-16le':b[0]===254&&b[1]===255?'utf-16be':'utf-8';
+  parse(new TextDecoder(encoding).decode(b),f.name);
+ }catch(e){if(revision===fileRevision&&$('pick').open)failed(e)}
+};
+$('loadText').onclick=()=>{try{parse($('paste').value,'Texto local')}catch(e){failed(e)}};
+$('mode').onchange=render;$('ip').oninput=render;
+$('resetIP').onclick=()=>{$('ip').value='';$('mode').selectedIndex=0;render()};
+$('clear').onclick=clearData;
+function more(){
+ const offset=$('rows').rows.length;
+ for(const [t,ip,user,status,d,host,type] of visible.slice(offset,offset+200)){
+  const row=$('rows').insertRow();
+  for(const v of [pretty(t),ip,d||host||'—',user,status==='SUCCESS'?'Éxito':'Fallo',type||'CSV'])row.insertCell().textContent=v;
+ }
+ $('more').hidden=$('rows').rows.length>=visible.length;
+}
+$('more').onclick=more;
+$('view').onclick=()=>{
+ $('caption').textContent=$('source').textContent+' · '+query+' · '+visible.length+' eventos';
+ $('rows').replaceChildren();more();$('reports').showModal();document.querySelector('.scroll').scrollTop=0;
+};
+$('save').onclick=()=>{
+ const report={inicio_utc:visible[0][0],fin_utc:visible.at(-1)[0],fuente:source,ejemplo:demo,observaciones:note,filtro:query,eventos:visible.length,fallos:visible.filter(r=>r[3]==='FAILED').length,
+ alertas:alerts.map(a=>({riesgo:a.success?'alto':'medio',origen:a.first[1],cuenta:a.first[2],equipo:a.first[4]||a.first[5]||null,fallos:a.count,primer_fallo:a.first[0],ultimo_fallo:a.last[0],acceso_posterior:a.success?.[0]||null}))};
+ const a=document.createElement('a');a.download='LogGuard-'+(demo?'ejemplo-':'')+Date.now()+'.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+samples[all]=Object.values(samples).flat();
+function showExample(key){load(key,samples[key],'Datos ficticios',true)}
+for(const key of [all,'normal.log','suspicious.log','mixed.log']){
+ const btn=document.createElement('button');btn.textContent=key;
+ btn.onclick=()=>showExample(key);$('options').append(btn);
+}
+$('demo').onclick=()=>showExample(all);
+const embedded=JSON.parse($('local').textContent);
+if(embedded){
+ try{parse(embedded.text,embedded.name,embedded.note)}
+ catch(e){failed(e)}
+}
+
+</script></html>

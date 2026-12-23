@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "mode": "local_audit",
+  "source": "simulation",
+  "findings": [
+    {
+      "id": "api_env",
+      "category": "secrets",
+      "severity": "critical",
+      "title": "Possible API key in a tracked .env file",
+      "detail": "The sample project’s Git history includes a .env file with a value that looks like an API key. The value is omitted from this report.",
+      "recommendations": [
+        "Pause the upload. If the key is real, revoke or rotate it in the provider’s official dashboard and check its recent activity.",
+        "Store the new key in a secret manager. Stop tracking .env in Git and add it to .gitignore. Keep only blank placeholders in .env.example.",
+        "Review the repository history with its owner before sharing it. Ignoring a file leaves earlier copies in the history."
+      ]
+    },
+    {
+      "id": "rdp",
+      "category": "ports",
+      "severity": "review",
+      "title": "Remote Desktop is listening",
+      "detail": "RDP is listening on TCP port 3389 on a network interface. This alone does not establish that the service is reachable from the internet.",
+      "recommendations": [
+        "In Windows Settings, open System → Remote Desktop. Confirm who can connect and whether you need remote access.",
+        "If unused, turn it off from the PC itself after checking that nobody relies on the connection. Ask your administrator first on a managed device."
+      ]
+    },
+    {
+      "id": "dns",
+      "category": "network",
+      "severity": "review",
+      "title": "Unconfirmed manual DNS settings",
+      "detail": "The active adapter uses a different DNS server from the approved configuration. A VPN or a school network could explain the change.",
+      "recommendations": [
+        "Open Settings → Network & Internet and check the active connection’s properties. Compare its DNS settings with the ones your network provider or administrator recommends.",
+        "If the change was unauthorized, confirm the correct settings before restoring them. Check that the connection works afterward."
+      ]
+    },
+    {
+      "id": "startup_task",
+      "category": "persistence",
+      "severity": "review",
+      "title": "Unrecognized sign-in task",
+      "detail": "A new scheduled task runs a script at sign-in. A legitimate software update could have added it.",
+      "recommendations": [
+        "Open Task Scheduler and review the task’s author, triggers, and actions without running the script.",
+        "Compare the creation date with recent installations. Ask your administrator to review an unfamiliar task before disabling it."
+      ]
+    },
+    {
+      "id": "local_server",
+      "category": "ports",
+      "severity": "safe",
+      "title": "Test server limited to this PC",
+      "detail": "The sample development server listens only on the loopback interface. This check covers its listening address only.",
+      "recommendations": [
+        "Keep the server limited to this PC during development and close it from its own application when finished."
+      ]
+    },
+    {
+      "id": "firewall_proxy",
+      "category": "network",
+      "severity": "safe",
+      "title": "Firewall on and proxy unchanged",
+      "detail": "The firewall protects the active network profile. Proxy settings match the approved configuration in this example.",
+      "recommendations": [
+        "Keep the firewall enabled. Before granting an exception, verify the requesting app and limit access to the required network profile."
+      ]
+    },
+    {
+      "id": "extensions",
+      "category": "persistence",
+      "severity": "safe",
+      "title": "No changes to browser extensions",
+      "detail": "The sample browser’s installed extensions match the list approved at the last review.",
+      "recommendations": [
+        "Periodically review each installed extension’s permissions in your browser’s extension manager."
+      ]
+    },
+    {
+      "id": "template",
+      "category": "secrets",
+      "severity": "safe",
+      "title": "Configuration template contains no keys",
+      "detail": "The .env.example file contains only variable names with blank values. This result applies to that template alone.",
+      "recommendations": [
+        "Keep template values blank and review the files selected for upload before each push."
+      ]
+    }
+  ]
+}

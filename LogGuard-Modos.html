@@ -1,0 +1,930 @@
+<!doctype html>
+<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; media-src 'none'; font-src 'none'; img-src 'none'; script-src-attr 'none'; style-src-attr 'none'; script-src 'sha256-Q6Gv9NTxnD+nsUMlHMK7BygJIR/Pca9WrVToxZRVgGI=' 'sha256-sZhw0jCZQRERdMnCH0QlWIDQ0huYKTfvq6O3RfqeWo4='; style-src 'sha256-cf+B3okI1bwDko8nmQ57AQEsyq0prqNAI/pijuc/qU8=' 'sha256-ndkHPE1ONO9Y/+9ccJzasqAViAQrttjwDaFwZdBzOfI=' 'sha256-T3iHHDKGteP/gyQB0kksg1Ij6HjYcyaNSnWBwRi1TZ0=' 'sha256-fKiDHdJ58jnnQPT6ngJh5yA7UG/eEwbbZ9foVj2PGVg=' 'sha256-wUOof99a6v5JWKkm4OV9WYGHVo2NzaLcexjVqNoUk/Q='">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<title>LogGuard · Elegir modo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b1524;color:#eff6ff;font:16px/1.5 "Segoe UI",Arial,sans-serif;--cyan:#49d7e6;--gold:#ffc253;--red:#ff7979;--dim:#adc1d8;color-scheme:dark}
+main{width:min(90%,990px);margin:clamp(24px,5vh,64px) auto}
+header,nav,.brand,button,summary,footer,.ends,.head{display:flex;align-items:center;gap:10px}
+header,.ends,.head{justify-content:space-between}
+.brand{font-size:23px;font-weight:750;letter-spacing:-.8px;color:var(--cyan)}
+svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:30px;height:34px}
+button{cursor:pointer;font-family:inherit;font-weight:600;font-size:14px;padding:11px 17px;border:1px solid #36506b;color:inherit;background:transparent;border-radius:8px}
+.primary{background:var(--cyan);color:#071a27;border-color:transparent}
+button:hover{background:#25405c}.primary:hover{background:#8cecf5}
+h1{font-size:clamp(30px,4vw,39px);letter-spacing:-1.3px;margin:38px 0 26px;line-height:1.2}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-bottom:25px;color:var(--dim)}
+.stats div{border-top:3px solid var(--cyan);padding-top:13px}
+.stats div:nth-child(2){border-color:var(--red)}.stats div:last-child{border-color:var(--gold)}
+strong{display:block;font-size:37px;line-height:1.22;color:#eff6ff;letter-spacing:-1px}
+details,.empty{background:#14253b;border:1px solid #1d334c;border-radius:12px;margin-bottom:18px}
+details[open]{border-color:#386993}
+summary{cursor:pointer;padding:21px 25px;font-size:17px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";margin-left:auto;width:8px;height:8px;flex:none;border:solid #adc1d8;border-width:0 2px 2px 0;transform:rotate(45deg)}
+[open] summary:after{transform:rotate(225deg)}
+summary b{color:var(--gold);font-size:14px;letter-spacing:.6px}
+.high summary b{color:var(--red)}
+.body{padding:0 25px 23px;color:#c4d5e9}
+.line{position:relative;height:2px;margin:32px 8px 19px;background:#46617e}
+i{position:absolute;background:var(--gold);width:15px;height:15px;border-radius:50%;transform:translate(-50%,-46%);box-shadow:0 0 0 3px #14253b}
+i.success{border-radius:3px;background:var(--red)}
+.ends,footer{font-size:14px;color:var(--dim)}
+.ends span:last-child{text-align:right}
+.advice{margin-top:23px;color:#eef6ff;font-size:15px}
+.advice b,footer svg,.empty{color:var(--cyan)}
+footer{margin-top:28px}footer svg{flex:none}
+dialog{background:#132338;color:inherit;border:1px solid #395671;border-radius:15px;width:min(94%,650px);padding:22px;max-height:85vh}
+dialog::backdrop{background:#030912c9}h2{margin:0;font-size:21px}
+dialog p{color:var(--dim)}dialog button{margin:8px 0}.option{width:100%;justify-content:space-between}
+.scroll{overflow:auto;max-height:48vh}table{width:100%;text-align:left;font-size:14px;border-collapse:collapse}th,td{padding:9px;border-bottom:1px solid #30465e}th{position:sticky;top:0;background:#162a43}.empty{padding:24px}
+@media(max-width:620px){header{align-items:start;flex-direction:column;gap:20px}nav{width:100%}nav button{flex:1;justify-content:center;font-size:13px;padding:10px 4px;gap:5px}h1{margin:26px 0 20px}.stats{font-size:13px;gap:10px}strong{font-size:29px}summary{padding:16px;font-size:15px;align-items:baseline}summary b{font-size:12px}.body{padding:0 16px 18px;font-size:14px}.ends,footer{font-size:12px}.advice{font-size:14px}i{width:11px;height:11px}.line{margin-top:23px}footer{align-items:start}}
+</style>
+<main id="pc" hidden>
+<header><div class="brand"><svg viewBox="0 0 28 32"><path d="M14 2 26 6v9q0 9-12 15Q2 24 2 15V6Z"/><path d="M7 16h4l2-6 3 11 2-5h3"/></svg>LogGuard</div>
+<nav><button id="pcBack">← Modos</button>
+<button id="demo">Ver ejemplo</button>
+<button class="primary" id="open">Cargar registros</button>
+</nav></header>
+<style>
+#filter{background:#14253b;padding:20px;border-radius:12px;margin-top:26px}
+.bar{display:flex;gap:8px;margin:10px 0;flex-wrap:wrap}
+input,select{font:inherit;color:inherit;background:#0b1524;border:1px solid #36506b;padding:10px;border-radius:7px;max-width:100%}
+#ip{flex:1;min-width:150px}
+small,#source{color:var(--dim)}#source{margin-top:15px;color:var(--cyan)}
+#err{color:var(--gold)}body{overflow-wrap:anywhere}h1{margin-top:16px}
+textarea{width:100%;height:120px;background:#0b1524;color:white}
+</style>
+
+<style>
+[hidden]{display:none!important} .brand small{color:#a4b9d2;font:12px system-ui;letter-spacing:.2px}
+h1{margin-bottom:14px;font-size:clamp(28px,4vw,37px);letter-spacing:-1px}
+p{color:var(--dim);margin:8px 0 18px}
+.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:bold;color:var(--cyan);margin:40px 0 8px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+.choice{display:block;text-align:left;background:#132339;padding:24px;border:1px solid #29415e;border-radius:12px;font-size:19px}
+.choice span{font-size:14px;display:block;color:var(--dim);font-weight:400;margin:8px 0 20px}
+.choice small{font-size:14px;color:var(--cyan)}
+#win svg{fill:currentColor;stroke:none}
+.choice svg{display:block;margin-bottom:18px;width:28px;height:28px;color:var(--cyan)}
+code,pre{color:#c7f7ff;background:#0a1422;padding:2px 6px;border-radius:4px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:12px}
+.summary{color:var(--dim);font-size:14px;margin:6px 0 20px}
+#source{margin:32px 0 8px;font-size:14px;font-weight:bold}
+#info,#message,#warning{color:var(--gold)}
+#message:not(:empty){margin:24px 0}
+#filter{padding:14px 18px;margin:18px 0}
+#filter label{font-weight:600;font-size:14px}
+#filter input{flex:1 1 230px;width:100%}
+#filter select{font-size:14px}
+#filter small{display:block}
+button:disabled{opacity:.5;cursor:default}
+#reports{width:min(94%,900px)}
+#fileInput{width:100%;margin-bottom:16px}
+#paste{margin-top:10px;padding:10px;height:100px}
+#pasteBox{padding:10px 16px}
+#pasteBox summary{padding:8px 0;font-size:15px}
+li{margin:10px 0;color:#d0deec}
+ol{padding-left:22px}
+#examples .bar button{flex-grow:1}
+#hint{background:#102239;padding:16px 20px;border-radius:10px;margin:24px 0;font-size:15px}
+#hint b{color:#ecf4fc}
+footer{border-top:1px solid #253c54;padding:18px 0}
+#cards .body{font-size:15px}
+#result{margin-top:25px}
+#result>.bar{margin:20px 0}#cards:not(:empty){color:#c7d8eb}
+#mode{min-width:108px}
+@media(max-width:620px){.choices{grid-template-columns:1fr;gap:10px}.choice{padding:15px}.choice svg{float:left;margin:0 14px 0 0}.choice span{margin:8px 0}.eyebrow{margin-top:25px}#filter{padding:12px}.bar button{flex:1}.ends{display:block}.ends span{display:block}.ends span:last-child{text-align:left}.stats{gap:8px}.head{align-items:start}}
+</style>
+<div role="alert" id="message"></div>
+<section id="start">
+<div class="eyebrow">SEGURIDAD DE MI PC</div>
+<h1>¿Han intentado entrar en tu equipo?</h1>
+<p>Revisa posibles intentos de fuerza bruta en el historial de inicios de sesión. Aquí puedes cargar un archivo. La aplicación de Windows consulta las últimas 24 horas con tu permiso.</p>
+<div class="choices">
+<button class="choice" id="win"><svg viewBox="0 0 24 24"><path d="M1 4l9-1v8H1zm11-1.3L23 1v10H12zM1 13h9v8l-9-1zm11 0h11v10l-11-1.7z"/></svg>Windows 10 y 11<span>Registro de seguridad · Eventos 4625 y 4624</span><small>Cómo obtener los registros →</small></button>
+<button class="choice" id="linux"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="22" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></svg>Linux<span>Accesos por SSH · Registros de OpenSSH</span><small>Cómo obtener los registros →</small></button>
+</div>
+<p id="hint"><b>Sin registros cargados.</b> Tu IP pública no contiene un historial de accesos. Para revisar tu equipo, carga sus registros y deja el filtro vacío. La IP de origen suele ser la del dispositivo que intentó conectarse.</p>
+</section>
+<section id="result" hidden>
+<div id="source"></div>
+<div id="info"></div>
+<div id="filter" role="search">
+<label for="ip">Filtrar los registros por IP (opcional)</label>
+<div class="bar"><select aria-label="Tipo de IP" id="mode"><option>Origen</option><option>Destino</option></select>
+<input id="ip" type="search" placeholder="Todas las direcciones" maxlength="45" spellcheck="false" autocomplete="off">
+<button type="button" id="resetIP">Ver todas</button></div>
+<small>Busca la IP desde la que se intentó entrar. Deja el campo vacío para ver todos los orígenes.</small>
+</div>
+<div aria-live="polite"><h1 id="titleText"></h1><div class="summary" id="range"></div>
+<div class="stats"><div><strong id="total">0</strong>Eventos analizados</div><div><strong id="highCount">0</strong>Riesgo alto</div><div><strong id="midCount">0</strong>Riesgo medio</div></div></div>
+<div id="cards"></div>
+<div class="bar"><button id="view">Ver eventos</button><button id="save">Guardar reporte JSON</button><button id="clear">Volver al inicio</button></div>
+</section>
+<p class="summary">LogGuard busca 5 fallos en 5 minutos para la misma cuenta, origen y equipo. Si se registra un acceso exitoso en los 5 minutos siguientes al último fallo, el riesgo sube a alto. Una alerta no confirma una intrusión ni identifica a una persona.</p>
+<footer><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg>El análisis se realiza en tu navegador. Si exportas un informe, guárdalo en una carpeta privada sin sincronización.</footer>
+</main>
+<dialog id="pick"><div class="head"><h2>Registros de acceso</h2><button class="close" aria-label="Cerrar">✕</button></div>
+<div id="guideWin" hidden>
+<h3>Windows · Visor de eventos</h3>
+<ol><li>Abre el <b>Visor de eventos</b> y entra en <b>Registros de Windows → Seguridad</b>. Necesitas permiso de lectura.</li>
+<li>Elige <b>Filtrar registro actual</b>. Selecciona las últimas 24 horas y escribe <code>4624,4625</code> en el campo de identificadores.</li>
+<li>Guarda el registro filtrado como <b>XML</b> en una carpeta privada. Si solo aparece EVTX, selecciona los eventos filtrados y usa <b>Guardar eventos seleccionados como…</b> con el tipo XML.</li>
+<li>Abre el XML aquí. Si falta actividad, comprueba si el equipo registra los intentos fallidos. El historial depende de la auditoría y de cuánto tiempo se conservan los eventos.</li></ol></div>
+<div id="guideLinux" hidden>
+<h3>Linux · SSH</h3>
+<p>Si tienes permiso para consultar el diario del sistema, ejecuta esta consulta de solo lectura en la terminal y pega el resultado abajo.</p>
+<pre>journalctl --since "24 hours ago" --utc --no-pager -o short-iso -t sshd -t sshd-session</pre>
+<p>Se reconocen líneas de OpenSSH con fecha ISO y zona horaria. Si tu sistema usa archivos, puedes cargar un auth.log con ese formato. Solo se revisan accesos SSH.</p></div>
+<p>Abre un XML de seguridad, un registro SSH o un CSV de LogGuard. Máximo 32 MB. Usa datos propios o autorizados.</p>
+<input aria-label="Archivo local" type="file" id="fileInput" accept=".csv,.txt,.log,.xml,.evtx">
+<details id="pasteBox"><summary>Pegar registros</summary>
+<small>En CSV usa hora UTC y FAILED o SUCCESS. La columna final destination_ip es opcional.</small>
+<textarea autocomplete="off" autocorrect="off" id="paste" aria-label="Registros" spellcheck="false" placeholder="timestamp,ip,username,status
+2026-07-15T10:00:01Z,192.0.2.15,demo,FAILED"></textarea>
+<button class="primary" id="loadText">Revisar texto</button></details>
+<div role="alert" id="warning"></div>
+<div id="examples"><h3>Ejemplos ficticios</h3><div class="bar" id="options"></div></div>
+</dialog>
+<dialog id="reports"><div class="head"><h2>Eventos de acceso</h2><button aria-label="Cerrar" class="close">✕</button></div><p id="caption"></p><div class="scroll"><table><thead><tr><th>Hora UTC</th><th>Origen</th><th>Equipo</th><th>Cuenta</th><th>Resultado</th><th>Tipo</th></tr></thead><tbody id="rows"></tbody></table></div><button id="more">Mostrar más</button></dialog>
+<script id="local" type="application/json">null</script>
+
+<script>
+const samples={"normal.log": [["2026-07-15T08:00:00Z", "192.0.2.10", "ana", "SUCCESS"], ["2026-07-15T08:15:00Z", "192.0.2.20", "carlos", "FAILED"], ["2026-07-15T08:15:30Z", "192.0.2.20", "carlos", "SUCCESS"], ["2026-07-15T09:30:00Z", "192.0.2.30", "maria", "SUCCESS"]], "mixed.log": [["2026-07-15T11:00:00Z", "198.51.100.8", "luz", "FAILED"], ["2026-07-15T11:00:15Z", "198.51.100.8", "omar", "SUCCESS"], ["2026-07-15T11:01:00Z", "198.51.100.8", "luz", "FAILED"], ["2026-07-15T11:02:00Z", "198.51.100.8", "luz", "FAILED"], ["2026-07-15T11:03:00Z", "198.51.100.8", "luz", "FAILED"], ["2026-07-15T11:03:30Z", "198.51.100.9", "luz", "SUCCESS"], ["2026-07-15T11:05:00Z", "198.51.100.8", "luz", "FAILED"], ["2026-07-15T11:05:15Z", "198.51.100.8", "omar", "SUCCESS"], ["2026-07-15T11:05:30Z", "198.51.100.9", "luz", "SUCCESS"]], "suspicious.log": [["2026-07-15T10:00:01Z", "192.0.2.15", "demo", "FAILED"], ["2026-07-15T10:00:25Z", "192.0.2.15", "demo", "FAILED"], ["2026-07-15T10:01:12Z", "192.0.2.15", "demo", "FAILED"], ["2026-07-15T10:02:30Z", "192.0.2.15", "demo", "FAILED"], ["2026-07-15T10:03:45Z", "192.0.2.15", "demo", "FAILED"], ["2026-07-15T10:04:10Z", "192.0.2.15", "demo", "SUCCESS"]]};
+const all='Todos los ejemplos';
+
+const $=id=>document.getElementById(id);
+function address(v){
+ if(/^([0-9]{1,3}\.){3}[0-9]{1,3}$/.test(v)&&v.split('.').every(x=>Number(x)<=255&&String(Number(x))===x))return v;
+ if(v&&v.includes(':')&&/^[a-fA-F0-9:.]+$/.test(v)){
+  try{const h=new URL('http://['+v+']/').hostname.slice(1,-1);if(h.startsWith('::ffff:')&&h.split(':').length===5){const parts=h.split(':').slice(-2).map(x=>parseInt(x,16));return parts.flatMap(n=>[n>>8,n&255]).join('.')}return h}catch{}
+ }
+ return '';
+}
+function detect(events){
+ const groups=new Map(),alerts=[];
+ for(const event of events){
+ const [t,ip,user,status,d]=event,key=JSON.stringify([ip,user,d,event[5]||""]),now=Date.parse(t);
+ let g=groups.get(key)||{recent:[]};
+ if(g.last!==undefined&&now-g.last>300000)g={recent:[]};
+ if(status==='SUCCESS'){
+ if(g.alert)g.alert.success=event;
+ groups.delete(key);continue;
+ }
+ g.last=now;
+ if(g.alert){g.alert.events.push(event);g.alert.count++;g.alert.last=event}
+ else{
+ g.recent=g.recent.filter(r=>now-Date.parse(r[0])<=300000);
+ g.recent.push(event);
+ if(g.recent.length===5){g.alert={events:g.recent,first:g.recent[0],last:event,count:5};alerts.push(g.alert)}
+ }
+ groups.set(key,g);
+ }
+ return alerts.sort((a,b)=>Number(!!b.success)-Number(!!a.success));
+}
+let data=[],visible=[],alerts=[],source='',note='',query='',demo=false;
+const limit=32*1024*1024;
+const localOrigin='Acceso local sin IP de origen';
+function timeUTC(raw){
+ const t=(raw||'').replace(/(\.\d{3})\d+/,'$1').replace(/([+-]\d\d)(\d\d)$/,'$1:$2');
+ if(!/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(?:\.\d+)?(?:Z|[+-]\d\d:\d\d)$/.test(t))return '';
+ const ms=Date.parse(t);
+ if(!Number.isFinite(ms)||new Date(t.slice(0,19)+'Z').toISOString().slice(0,19)!==t.slice(0,19))return '';
+ return new Date(ms).toISOString();
+}
+function readWindows(text,add){
+ if(/<!DOCTYPE|<!ENTITY/i.test(text))throw Error('El XML no puede contener declaraciones de entidades.');
+ const doc=new DOMParser().parseFromString(text,'application/xml');
+ if(doc.querySelector('parsererror'))throw Error('XML no válido. Exporta los eventos de Seguridad en un único archivo XML.');
+ const nodes=doc.getElementsByTagNameNS('*','Event');
+ if(!nodes.length)throw Error('No hay eventos de Windows en el XML.');
+ const types={2:'Interactivo',3:'Red',7:'Desbloqueo',8:'Red',10:'Remoto',11:'Interactivo en caché',12:'Remoto en caché',13:'Desbloqueo en caché'};
+ for(const e of nodes){
+  const get=n=>e.getElementsByTagNameNS('*',n)[0];
+  const val=n=>get(n)?.textContent.trim()||'';
+  const id=val('EventID'),host=val('Computer'),rid=val('EventRecordID');
+  const f=Object.create(null);
+  for(const d of e.getElementsByTagNameNS('*','Data'))f[d.getAttribute('Name')]=d.textContent.trim();
+  const type=f.LogonType, user=f.TargetUserName;
+  let ip=address(f.IpAddress);
+  if(!ip&&['2','7','11','13'].includes(type)&&['-','',undefined].includes(f.IpAddress))ip=localOrigin;
+  const when=timeUTC(get('TimeCreated')?.getAttribute('SystemTime'));
+  if(!['4624','4625'].includes(id)||!Object.hasOwn(types,type)||!user||user==='-'||!ip||!when||!host||
+     (val('Channel')&&val('Channel')!=='Security')){add(null);continue}
+  const domain=f.TargetDomainName&&f.TargetDomainName!=='-'?f.TargetDomainName+'\\':'';
+  add([when,ip,(domain+user).toLowerCase(),id==='4625'?'FAILED':'SUCCESS','',host,types[type]+' · '+id,rid]);
+ }
+}
+function readSSH(lines,add){
+ for(const line of lines){
+  if(!line.trim())continue;
+  const m=line.match(/^(\S+)\s+(\S+)\s+sshd(?:-session|-auth)?(?:\[\d+\])?:\s+(Failed|Accepted) (?:password|publickey|keyboard-interactive(?:\/pam)?|none) for (?:invalid user )?(\S+) from (\S+) port \d+\b/);
+  if(!m||!timeUTC(m[1])||!address(m[5])){add(null);continue}
+  add([timeUTC(m[1]),address(m[5]),m[4],m[3]==='Failed'?'FAILED':'SUCCESS','',m[2],'SSH',line]);
+ }
+}
+function readCSV(lines,add){
+ const head=lines.shift().trim(),base='timestamp,ip,username,status';
+ if(![base,base+',destination_ip'].includes(head))throw Error('Revisa la cabecera CSV. Usa timestamp,ip,username,status y, opcionalmente, destination_ip.');
+ for(const line of lines){
+  if(!line.trim())continue;
+  const row=line.split(',').map(x=>x.trim());
+  const [t,ip,u,status,d]=row;
+  if(row.length!==head.split(',').length||!timeUTC(t)||!address(ip)||!u||u.length>200||!['FAILED','SUCCESS'].includes(status)||(row.length===5&&!address(d))){add(null);continue}
+  add([timeUTC(t),address(ip),u,status,address(d),'','CSV']);
+ }
+}
+function parse(text,name,extra=''){
+ text=text.trim();
+ if(!text)throw Error('El registro está vacío. No se puede evaluar la actividad.');
+ if(text.length>limit)throw Error('Usa un archivo de hasta 32 MB o acorta el intervalo.');
+ const events=[],seen=new Set();
+ let ignored=0,duplicate=0,kind;
+ function add(row){
+  if(!row){ignored++;return}
+  const key=JSON.stringify(row);
+  if(seen.has(key)){duplicate++;return}
+  seen.add(key);events.push(row.slice(0,7));
+ }
+ if(text.startsWith('<')){kind='Windows';readWindows(text,add)}
+ else if(text.startsWith('timestamp,')){kind='CSV';readCSV(text.split(/\r?\n/),add)}
+ else{kind='Linux · SSH';readSSH(text.split(/\r?\n/),add)}
+ if(!events.length)throw Error('Sin registros compatibles. Revisa el formato, el periodo y los permisos. Se admite XML de Seguridad de Windows, SSH con fechas ISO y zona horaria o CSV de LogGuard. No se puede descartar actividad.');
+ const notes=[extra];
+ if(ignored)notes.push('Entradas excluidas por tipo, formato o datos incompletos: '+ignored+'.');
+ if(duplicate)notes.push('Duplicados omitidos: '+duplicate+'.');
+ if(!events.some(r=>r[3]==='FAILED'))notes.push('No hay fallos visibles. Comprueba que el sistema registre los accesos fallidos.');
+ const example=kind==='CSV'&&Object.values(samples).some(rows=>rows.length===events.length&&rows.every((row,i)=>row.every((v,j)=>j===0?timeUTC(v)===events[i][0]:v===events[i][j])));
+ load(kind+' · '+name,events,notes.filter(Boolean).join(' '),example);
+}
+function load(name,events,notes,example){
+ data=events.slice().sort((a,b)=>Date.parse(a[0])-Date.parse(b[0]));
+ source=name;note=notes;demo=example;
+ $('source').textContent=(demo?'EJEMPLO FICTICIO · ':'REGISTRO CARGADO · ')+name;
+ $('info').textContent=demo?'Los resultados son de prueba. Carga los registros de tu equipo para revisarlo.':notes;
+ $('message').textContent='';$('warning').textContent='';$('paste').value='';
+ $('mode').options[1].disabled=!data[0][4];
+ $('mode').selectedIndex=0;$('ip').value='';
+ $('pick').close();$('start').hidden=true;$('result').hidden=false;
+ render();window.scrollTo(0,0);
+}
+const pretty=t=>t.slice(0,19).replace('T',' ');
+function showAlert(a,index){
+ const {first,last,count,success,events}=a;
+ const el=document.createElement('details');el.open=index===0;el.className=success?'high':'';
+ el.innerHTML='<summary><b></b><span></span></summary><div class="body"><div></div><div class="line"></div><div class="ends"><span></span><span></span></div><div class="advice"></div></div>';
+ const set=(sel,text)=>el.querySelector(sel).textContent=text;
+ set('b',success?'ALTO':'MEDIO');
+ set('summary span',success?'Posible fuerza bruta seguida de un acceso':'Posible intento de fuerza bruta');
+ const target=first[4]||first[5];
+ set('.body div',first[1]+(target?' → '+target:'')+' · Cuenta '+first[2]+' · '+count+' fallos'+(success?' y un acceso exitoso.':' sin éxito posterior asociado.'));
+ const line=el.querySelector('.line'),end=success||last;
+ const span=Date.parse(end[0])-Date.parse(first[0]);
+ const points=success?[...events,success]:events;
+ points.forEach((r,i)=>{
+  if(i>0&&i<count-1&&i%Math.ceil(count/80))return;
+  const mark=document.createElement('i');
+  mark.style.left=(span?100*(Date.parse(r[0])-Date.parse(first[0]))/span:100*i/(points.length-1))+'%';
+  if(r===success)mark.className='success';
+  mark.title=r[0]+' · '+(r===success?'Acceso':'Fallo');
+  line.append(mark);
+ });
+ set('.ends span',pretty(first[0])+' UTC · Primer fallo');
+ set('.ends span:last-child',pretty(end[0])+' UTC · '+(success?'Acceso':'Último fallo'));
+ set('.advice',success?'Comprueba si reconoces el acceso. Si lo desconoces, revisa las sesiones y cambia la contraseña desde un equipo de confianza.':'Comprueba si olvidaste la contraseña o si una aplicación usa una clave antigua. Revisa los eventos de la cuenta.');
+ $('cards').append(el);
+}
+function render(){
+ const raw=$('ip').value.trim(),q=address(raw),dest=$('mode').selectedIndex===1;
+ const invalid=raw&&!q;
+ visible=invalid?[]:data.filter(r=>!q||r[dest?4:1]===q);
+ query=raw?((dest?'Destino ':'Origen ')+raw):'Todos los orígenes';
+ alerts=detect(visible);
+ const high=alerts.filter(a=>a.success).length;
+ const fails=visible.filter(r=>r[3]==='FAILED').length;
+ $('total').textContent=visible.length;$('highCount').textContent=high;$('midCount').textContent=alerts.length-high;
+ $('titleText').textContent=invalid?'IP incompleta o incorrecta':!visible.length?'Sin datos para esta IP':alerts.length?'Revisa '+alerts.length+(alerts.length===1?' alerta':' alertas'):'Sin alertas por fuerza bruta';
+ $('range').textContent=visible.length?query+' · '+fails+(fails===1?' fallo · ':' fallos · ')+(visible.length-fails)+(visible.length-fails===1?' acceso · ':' accesos · ')+pretty(visible[0][0])+' a '+pretty(visible.at(-1)[0])+' UTC':query;
+ $('view').disabled=$('save').disabled=!visible.length;
+ $('cards').replaceChildren();
+ if(!alerts.length)$('cards').textContent=invalid?'Escribe una IPv4 o IPv6 completa.':!visible.length?'La dirección no aparece en esta selección. Esto no descarta intentos de acceso. Pulsa «Ver todas» para revisar otros orígenes.':'No se alcanzó el umbral en estos registros. Esto no garantiza que el equipo esté libre de intrusiones.';
+ alerts.slice(0,100).forEach(showAlert);
+ if(alerts.length>100)$('cards').append('Se muestran 100 alertas. El reporte incluye todas.');
+}
+let fileRevision=0;
+function clearData(){
+ fileRevision++;
+ $('paste').value='';$('fileInput').value='';
+ $('titleText').textContent='';$('warning').textContent='';
+ for(const id of ['total','highCount','midCount'])$(id).textContent='0';
+ data=[];visible=[];alerts=[];source=note=query='';demo=false;
+ $('cards').replaceChildren();$('rows').replaceChildren();$('result').hidden=true;$('start').hidden=false;
+ for(const id of ['message','source','caption','range','info'])$(id).textContent='';
+ $('ip').value='';window.scrollTo(0,0);
+}
+function openFile(system){
+ $('guideWin').hidden=system!=='win';$('guideLinux').hidden=system!=='linux';
+ $('pasteBox').open=system==='linux';$('warning').textContent='';
+ $('pick').showModal();$('pick').scrollTop=0;
+}
+for(const id of ['win','linux','open'])$(id).onclick=()=>openFile(id);
+document.querySelectorAll('.close').forEach(b=>b.onclick=()=>b.closest('dialog').close());
+$('pick').onclose=()=>{fileRevision++;$('paste').value=''};
+function failed(e){
+ clearData();$('warning').textContent=e.message;$('message').textContent=e.message;
+ if($('pick').open)$('warning').scrollIntoView({block:'nearest'});
+}
+$('fileInput').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';
+ const revision=++fileRevision;
+ try{
+  if(f.size>limit)throw Error('Elige un registro de hasta 32 MB.');
+  if(/\.evtx$/i.test(f.name))throw Error('Exporta los eventos como XML en el Visor de eventos. EVTX es un formato binario.');
+  const b=new Uint8Array(await f.arrayBuffer());
+  if(revision!==fileRevision||!$('pick').open)return;
+  const encoding=b[0]===255&&b[1]===254||b[1]===0?'utf-16le':b[0]===254&&b[1]===255?'utf-16be':'utf-8';
+  parse(new TextDecoder(encoding).decode(b),f.name);
+ }catch(e){if(revision===fileRevision&&$('pick').open)failed(e)}
+};
+$('loadText').onclick=()=>{try{parse($('paste').value,'Texto local')}catch(e){failed(e)}};
+$('mode').onchange=render;$('ip').oninput=render;
+$('resetIP').onclick=()=>{$('ip').value='';$('mode').selectedIndex=0;render()};
+$('clear').onclick=clearData;
+function more(){
+ const offset=$('rows').rows.length;
+ for(const [t,ip,user,status,d,host,type] of visible.slice(offset,offset+200)){
+  const row=$('rows').insertRow();
+  for(const v of [pretty(t),ip,d||host||'—',user,status==='SUCCESS'?'Éxito':'Fallo',type||'CSV'])row.insertCell().textContent=v;
+ }
+ $('more').hidden=$('rows').rows.length>=visible.length;
+}
+$('more').onclick=more;
+$('view').onclick=()=>{
+ $('caption').textContent=$('source').textContent+' · '+query+' · '+visible.length+' eventos';
+ $('rows').replaceChildren();more();$('reports').showModal();document.querySelector('.scroll').scrollTop=0;
+};
+$('save').onclick=()=>{
+ const report={inicio_utc:visible[0][0],fin_utc:visible.at(-1)[0],fuente:source,ejemplo:demo,observaciones:note,filtro:query,eventos:visible.length,fallos:visible.filter(r=>r[3]==='FAILED').length,
+ alertas:alerts.map(a=>({riesgo:a.success?'alto':'medio',origen:a.first[1],cuenta:a.first[2],equipo:a.first[4]||a.first[5]||null,fallos:a.count,primer_fallo:a.first[0],ultimo_fallo:a.last[0],acceso_posterior:a.success?.[0]||null}))};
+ const a=document.createElement('a');a.download='LogGuard-'+(demo?'ejemplo-':'')+Date.now()+'.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+};
+samples[all]=Object.values(samples).flat();
+function showExample(key){load(key,samples[key],'Datos ficticios',true)}
+for(const key of [all,'normal.log','suspicious.log','mixed.log']){
+ const btn=document.createElement('button');btn.textContent=key;
+ btn.onclick=()=>showExample(key);$('options').append(btn);
+}
+$('demo').onclick=()=>showExample(all);
+const embedded=JSON.parse($('local').textContent);
+if(embedded){
+ try{parse(embedded.text,embedded.name,embedded.note)}
+ catch(e){failed(e)}
+}
+
+</script><style>
+#lgHub{font-family:"Segoe UI",system-ui,sans-serif;margin-top:32px;width:min(91%,1152px)}
+#lgHub:has(#auditMode:not([hidden])){max-width:990px}
+#lgHub .lgbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25374e;padding-bottom:22px}
+#lgHub [hidden],#pc[hidden]{display:none!important}
+#lgHub h1{margin:30px 0 8px;font-size:clamp(27px,4vw,36px)}
+#lgHub p{margin:0;color:#b0c3da}
+#lgHub h2{font-size:23px;letter-spacing:-.45px;line-height:1.3}
+#lgHub .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0 22px}
+#lgHub .box{background:#122339;border:1px solid #2b415c;border-radius:17px;padding:clamp(19px,3vw,32px);min-width:0}
+#lgHub .modes .box{display:flex;flex-direction:column;gap:12px;padding:clamp(21px,2.15vw,28px)}
+#lgHub .modes button{margin-top:6px;justify-content:center;padding:14px 10px;font-size:16px}
+#lgHub .modes h2{text-wrap:balance}
+#lgHub .modes p{flex:1}
+#lgHub .kicker{display:flex;align-items:center;gap:13px;color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:1px}
+#lgHub .modes svg{flex:none;background:#1b344e;border-radius:11px;width:50px;height:50px;padding:11px}
+#lgHub .modes .kicker{margin-bottom:10px;font-size:12px;letter-spacing:.8px}
+#lgHub .modes article:nth-child(2) .kicker{color:#68e3b7}
+#lgHub .modes article:last-child .kicker{color:#c0adff}
+#lgHub .modes article:last-child svg{background:#2b2e52}
+#lgHub .modes .modeNote{color:#b8cee6;font-size:13px;display:flex;gap:8px;align-items:center;margin-top:5px}
+#lgHub .modes .modeNote::before{content:"";width:6px;height:6px;background:var(--dot,var(--cyan));border-radius:50%}
+#lgHub .modes article:nth-child(2){--dot:#68e3b7}
+#lgHub .modes article:last-child{--dot:#c0adff}
+@media(min-width:781px) and (max-width:1099px){
+ #lgHub .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lgHub .modes article:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 210px;align-items:center;column-gap:20px}
+ #lgHub .modes article:last-child .kicker{grid-column:1/-1;margin-bottom:0}
+ #lgHub .modes article:last-child .modeNote{grid-row:2;grid-column:2;justify-content:center}
+ #lgHub .modes article:last-child button{margin:0}
+}
+#lgHub .v{font-size:14px;color:#aec7df}
+#lgHub .providers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 14px}
+#lgHub button{font-size:14px;padding:11px 15px;justify-content:center}
+#lgHub :is(button,a):focus-visible{outline:3px solid #fff;outline-offset:3px}
+#lgHub .providers button{padding:11px 4px}
+#lgHub :is(button[aria-pressed=true],button[aria-current=step]){border-color:var(--cyan);color:var(--cyan);background:#16324a}
+#lgHub .bodyGrid{display:grid;grid-template-columns:29% 1fr;gap:20px;margin-top:22px;align-items:start}
+#lgHub #auditStatus{font-size:21px;margin:0;letter-spacing:-.45px;font-weight:680}
+#lgHub #auditHint,#lgHub #auditCount{font-size:14px}
+#lgHub .meter{height:4px;margin:12px 0 18px;border-radius:8px;background:#233950}
+#lgHub #filled{height:100%;background:var(--cyan);border-radius:inherit}
+#lgHub #points{display:grid;gap:7px}
+#lgHub #points button{justify-content:flex-start;text-align:left;padding:10px 11px}
+#lgHub #points span{font-weight:bold;width:20px;flex:none;text-align:center;color:var(--shade);font-size:15px}
+#lgHub .tone0{--shade:#b6cade}#lgHub .tone1{--shade:#68e3b7}#lgHub .tone2{--shade:#ffc561}#lgHub .tone3{--shade:#ff888b}
+#lgHub #auditStatus,#lgHub #hintTitle,#lgHub .reason{color:var(--shade)}
+#lgHub .answer[aria-pressed=true]{color:var(--shade);border-color:var(--shade);background:#0d1c2c}
+#lgHub #newReview{width:100%;margin-top:17px;color:var(--dim)}
+#lgHub #checkHead{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+#lgHub #checkTitle{margin:22px 0 10px}
+#lgHub .responses{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0}
+#lgHub .responses button{flex:1;padding:12px 8px;white-space:nowrap}
+#lgHub #hintText{font-size:15px;color:#e1ecfa}
+#lgHub .guide{background:#0e1b2e;border-radius:11px;padding:17px 18px;line-height:1.5;margin:17px 0 0;border-left:3px solid var(--shade)}
+#lgHub .guide b{display:block;margin-bottom:6px}
+#lgHub .bottom{display:flex;gap:10px;align-items:center;margin-top:25px;flex-wrap:wrap}
+#lgHub #nextStep{margin-left:auto}
+#lgHub #undo{font-weight:400;color:var(--dim)}
+#lgHub #reportList p{font-size:15px}
+#lgHub #reportList button{margin-top:10px;padding:6px 12px}
+#lgHub .privacy{margin:26px 0;border-top:1px solid #263b54;padding:20px 0;display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6}
+#lgHub .privacy svg{color:#68e3b7;flex:none;margin-top:2px}
+#lgHub #mobileStep{display:none}
+#lgHub button[disabled]{opacity:.55}
+@media(max-width:780px){
+ #lgHub{margin-top:18px}#lgHub .lgbar{padding-bottom:14px}
+ #lgHub .modes{gap:12px;grid-template-columns:1fr;margin-top:20px}
+ #lgHub .modes .kicker{margin-bottom:0}#lgHub .modes .box{gap:8px}
+ #lgHub .providers{grid-template-columns:repeat(2,1fr);gap:6px;margin-top:14px}
+ #lgHub .bodyGrid{display:block;margin-top:12px}
+ #lgHub #points{display:none}#lgHub #mobileStep{display:block;width:100%}
+ #lgHub .meter{margin:8px 0 12px}#lgHub #newReview{margin:8px 0;width:auto;border:0;padding:4px 0}
+ #lgHub h2{font-size:20px}#lgHub .bottom{gap:6px}#lgHub .bottom button{padding:9px 10px;font-size:13px}
+ #lgHub .responses{margin:16px 0}#lgHub .responses button{font-size:13px}
+ #lgHub #checkTitle{margin-top:12px}#lgHub .privacy{margin-top:12px}#lgHub .v{font-size:12px}
+ #pc nav{flex-wrap:wrap}
+}
+</style>
+<main id="lgHub">
+<div class="lgbar"><div class="brand"><svg viewBox="0 0 28 32"><path d="M14 2 26 6v9q0 9-12 15Q2 24 2 15V6Z"/><path d="M7 16h4l2-6 3 11 2-5h3"/></svg>LogGuard</div>
+<span id="versionTag" class="v">Web · v0.3.1</span><button id="toModes" hidden>← Modos</button></div>
+<section id="chooseMode">
+<h1>Elige un modo</h1><p>Cada revisión tiene sus propios datos y resultados.</p>
+<div class="modes">
+<article class="box"><div class="kicker"><svg viewBox="0 0 24 24"><rect x="2" y="3" rx="2" width="20" height="14"/><path d="M12 17v4M7 21h10"/></svg>MODO PRINCIPAL</div>
+<h2>Seguridad de mi PC</h2><p>Busca intentos repetidos de inicio de sesión y accesos posteriores en los registros de Windows o Linux.</p>
+<span class="modeNote">Archivo local o ejemplo</span>
+<button class="primary" id="pcMode">Abrir modo PC</button></article>
+<article class="box"><div class="kicker"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="5"/><path d="M3 21c0-10 18-10 18 0"/></svg>REVISIÓN GUIADA</div>
+<h2>Cuentas y accesos</h2><p>Revisa sesiones, recuperación y permisos en las aplicaciones oficiales de correo, banca y redes sociales.</p>
+<span class="modeNote">Revisión paso a paso</span>
+<button class="primary" id="accountMode">Revisar mis cuentas</button></article>
+<article class="box">
+<div class="kicker"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 5v6c0 5.5 3.8 9.3 9 11 5.2-1.7 9-5.5 9-11V5Z"/><path d="m8 12 2.7 2.7L16 9"/></svg><span>MODO HACKING ÉTICO (DEFENSIVO)</span></div>
+<h2>Auditoría de Superficie y Hardening Local</h2>
+<p>Revisa puertos abiertos, configuraciones de red/firewall, persistencia básica y posibles secretos expuestos en tu PC local para reducir tu superficie de ataque.</p>
+<span class="modeNote" id="simulationNote">Simulación con datos ficticios</span>
+<button class="primary" id="hardeningMode" aria-describedby="simulationNote">Iniciar auditoría</button>
+</article>
+</div></section>
+<style>
+#hardening{--line:#2b415c;--panel:#122339}
+#hardening h1{font-size:clamp(26px,3vw,34px);text-wrap:balance}
+#hardening :is(h1,h2):focus{outline:none}
+#hardening .simulated{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 24px;font-size:15px}
+#hardening .simulated b{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#d3c4ff;background:#2b2e52;border:1px solid #524a80;border-radius:7px;padding:5px 10px}
+#hardening .actions,#hardening .sectionHead,#hardening .findingMeta,#hardening .actionGroup{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#hardening .actions,#hardening .sectionHead,#hardening .findingMeta{justify-content:space-between}
+#hardening .sectionHead{margin:22px 0 14px}
+#hardening .actions p,#hardening .sectionHead p{font-size:14px}
+#hardening .sectionHead select{padding:9px 13px;font-size:14px}
+#hardening .totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 22px}
+#hardening .totals button{padding:15px 18px;gap:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);justify-content:flex-start;align-items:center;color:var(--shade);text-align:left}
+#hardening .totals button:is([aria-pressed=true],:hover){border-color:var(--shade);background:#19314a;color:var(--shade)}
+#hardening .totals button b{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+#hardening .totals button:first-child{--shade:var(--cyan)}
+#hardening #findingList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#hardening .finding{padding:20px 22px 22px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#hardening .findingMeta{gap:7px}
+#hardening .category{display:inline-flex;gap:9px;align-items:center;font-size:13px;color:#b7cce2;font-weight:550}
+#hardening .category svg{color:var(--cyan);width:19px;height:19px}
+#hardening .risk{display:inline-flex;align-items:center;gap:7px;color:var(--shade);font-size:13px;font-weight:680}
+#hardening .risk::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--shade)}
+#hardening h3{font-size:18px;line-height:1.3;margin:15px 0 8px;letter-spacing:-.3px}
+#hardening .finding p{font-size:15px;line-height:1.55}
+#hardening .finding details{border:0;background:transparent;margin:13px 0 0}
+#hardening .finding summary{display:inline-flex;font-size:14px;padding:0;gap:10px;color:var(--cyan)}
+#hardening .finding summary:after{height:6px;width:6px;border-color:var(--cyan);border-width:0 1.5px 1.5px 0}
+#hardening .finding ol{margin:10px 0 0;font-size:15px}
+#hardening .finding li:last-child{margin-bottom:0}
+#hardening #noResults{padding:22px;background:var(--panel);border-radius:13px}
+#hardening #noResults button{margin-top:14px}
+#hardening #planList{display:grid;gap:14px}
+#hardening .progress{display:flex;gap:14px;align-items:center;margin:18px 0}
+#hardening progress{flex:1;height:8px;accent-color:var(--cyan);min-width:0}
+#hardening .progress span{font-size:14px;color:var(--cyan)}
+#hardening .task{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;padding:12px 0;cursor:pointer;color:#d2e1f2;border-top:1px solid var(--line)}
+#hardening .task:first-of-type{border:0;padding-top:6px}
+#hardening .task:last-child{padding-bottom:0}
+#hardening input[type=checkbox]{flex:none;accent-color:var(--cyan);height:18px;width:18px;margin:3px 0;cursor:pointer}
+#hardening input:checked+span{color:#92dcbd}
+#hardening :is(input,summary,select):focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:920px){
+ #hardening .totals button{padding:12px;gap:8px}
+ #hardening .totals button b{font-size:23px}
+ #hardening #findingList{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ #hardening .totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 15px}
+ #hardening .totals button{padding:11px 9px;font-size:13px}
+ #hardening .simulated{margin-bottom:16px;font-size:14px;gap:8px}
+ #hardening .actionGroup,#hardening .actionGroup button{width:100%}
+ #hardening .actionGroup button{padding:11px 8px}
+ #hardening .sectionHead select{width:100%}
+ #hardening .finding{padding:16px}
+ #hardening .sectionHead{margin-top:18px}
+}
+</style>
+<section id="hardening" aria-labelledby="hardeningTitle" hidden>
+  <h1 id="hardeningTitle" tabindex="-1">Auditoría de Superficie y Hardening Local</h1>
+  <p class="simulated"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Simulación</b>Datos ficticios. LogGuard no ha leído los puertos, ajustes ni archivos de tu PC.</p>
+  <section id="auditFindings" aria-labelledby="findingsTitle">
+    <div class="totals" id="levelFilters" role="group" aria-label="Filtrar por nivel"></div>
+    <div class="actions">
+      <div>
+        <h2 id="findingsTitle" tabindex="-1">Resultados del ejemplo</h2>
+        <p id="coverageLabel"></p>
+      </div>
+      <div class="actionGroup">
+        <button class="primary" id="generatePlan" aria-controls="remediationPlan">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 6 2 2 3-4M10 6h12M2 12l2 2 3-4M10 12h12M2 18l2 2 3-4M10 18h12"/></svg>Generar plan de remediación
+        </button>
+        <button id="downloadAudit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Descargar JSON</button>
+      </div>
+    </div>
+    <div class="sectionHead">
+      <p id="findingCount" role="status"></p>
+      <select id="categoryFilter" aria-label="Filtrar por categoría"></select>
+    </div>
+    <div id="findingList"></div>
+    <div id="noResults" hidden><p>No hay resultados que coincidan con ambos filtros.</p><button id="resetFindings">Quitar filtros</button></div>
+  </section>
+  <section id="remediationPlan" hidden aria-labelledby="planTitle">
+    <div class="actions">
+      <h2 id="planTitle" tabindex="-1">Plan de remediación</h2>
+      <div class="actionGroup">
+        <button class="primary" id="backToFindings">← Volver a los hallazgos</button>
+        <button id="savePlan">Guardar plan TXT</button>
+      </div>
+    </div>
+    <div class="progress"><progress id="planMeter" aria-label="Pasos marcados"></progress><span id="checkedTotal" role="status"></span></div>
+    <p>El plan incluye todas las comprobaciones, primero las críticas. Marcar un paso no cambia tu equipo. Al salir se borran las marcas.</p>
+    <div class="sectionHead"><h3>Pasos por prioridad</h3></div>
+    <div id="planList"></div>
+  </section>
+</section>
+
+<section id="auditMode" hidden>
+<h1>Cuentas y accesos</h1>
+<p>Revisión guiada. Tú compruebas la cuenta en el servicio oficial y LogGuard te orienta según tus respuestas.</p>
+<div id="services" class="providers" role="group" aria-label="Elegir servicio"></div>
+<p id="auditHint"></p>
+<div class="bodyGrid"><aside>
+<div aria-live="polite"><div id="auditStatus"></div><p id="auditCount"></p></div>
+<div class="meter"><div id="filled"></div></div>
+<div id="points"></div><select id="mobileStep" aria-label="Elegir comprobación"></select>
+<button id="newReview">Nueva revisión</button>
+</aside>
+<article id="auditCard" class="box">
+<div id="checkHead"><div id="stepBadge" class="kicker"></div></div>
+<h2 id="checkTitle" tabindex="-1"></h2><p id="checkWhere"></p>
+<div class="responses" id="responseBox" role="group" aria-label="Tu valoración">
+<button class="answer tone1">Todo en orden</button><button class="answer tone2">Tengo dudas</button><button class="answer tone3">No lo reconozco</button>
+</div>
+<div id="hintBox" aria-live="polite"><b id="hintTitle"></b><div id="hintText"></div></div>
+<div id="reportList"></div>
+<div class="bottom"><button id="summaryBtn">Resumen</button><button id="undo" hidden>Desmarcar</button><button class="primary" id="nextStep">Siguiente →</button></div>
+</article>
+</div></section>
+<p class="privacy"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span id="privacyLine">LogGuard analiza los registros y las respuestas en tu navegador. Nunca introduzcas contraseñas, PIN ni códigos de verificación.</span></p>
+</main>
+
+<script id="catalog" type="application/json">[{"name": "Google y Gmail", "hint": "Abre Google o Gmail por tu cuenta desde la aplicación oficial. Comprueba que sea la cuenta correcta.", "checks": [{"title": "Sesiones y dispositivos", "question": "¿Reconoces las sesiones abiertas?", "where": "En Google, entra en Seguridad → Tus dispositivos → Gestionar todos los dispositivos. Abre cada sesión activa y compara equipo, navegador, hora y ubicación aproximada. Una VPN puede cambiar la ciudad.", "action": "En el dispositivo desconocido, elige Cerrar sesión. Repite para cada sesión extraña, cambia la contraseña desde un equipo de confianza y comprueba el segundo factor."}, {"title": "Recuperación", "question": "¿Son tuyos los métodos de recuperación?", "where": "En tu cuenta de Google revisa el teléfono, el correo de recuperación y los métodos para iniciar sesión. Comprueba si hay cambios recientes que no autorizaste.", "action": "Conserva un método propio verificado y retira los desconocidos. Cambia tu contraseña y revisa las sesiones. Si perdiste el acceso, usa la recuperación oficial de Google."}, {"title": "Reenvío y filtros", "question": "¿Reconoces los destinos y las reglas?", "where": "En Gmail para ordenador, abre Configuración → Ver todos los ajustes. Comprueba Reenvío y POP/IMAP y luego Filtros y direcciones bloqueadas. Busca reglas que reenvíen, oculten o eliminen avisos.", "action": "Desactiva el reenvío no autorizado y quita los filtros extraños desde Gmail. Guarda los cambios y revisa el acceso delegado y las aplicaciones conectadas."}, {"title": "Acceso delegado", "question": "¿Autorizaste a todos los delegados?", "where": "En Gmail para ordenador, abre Configuración → Ver todos los ajustes → Cuentas e importación. En Conceder acceso a tu cuenta, revisa quién puede leer o enviar correos. Si la lista está vacía, marca Todo en orden.", "action": "Retira en Gmail el acceso que no autorizaste. Revisa los enviados y los filtros. En una cuenta escolar o de trabajo, comunícalo al administrador."}, {"title": "Aplicaciones conectadas", "question": "¿Reconoces las aplicaciones con acceso?", "where": "En Conexiones con terceros de Google, abre cada aplicación y revisa sus permisos, en especial para leer, modificar o enviar correo.", "action": "Abre la conexión sospechosa en Google y retira el acceso. Comprueba las sesiones y las reglas de Gmail. Revocar el permiso no borra las copias que el tercero ya haya recibido."}, {"title": "Verificación en dos pasos", "question": "¿Tienes una segunda verificación activa?", "where": "En Seguridad → Cómo inicias sesión en Google, verifica el segundo factor. Si aparece un teléfono o una llave ajena, marca también un problema en Recuperación.", "weak": true, "action": "Activa la verificación en dos pasos desde Google. Elige un método que controles, guarda los códigos de respaldo en privado y rechaza avisos que no hayas iniciado."}]}, {"name": "Banca en línea", "hint": "Usa solo la aplicación oficial de tu banco. Si detectas un acceso ajeno, contacta con el banco de inmediato.", "checks": [{"title": "Sesiones y dispositivos", "question": "¿Reconoces los equipos y accesos?", "where": "Abre la app del banco desde su icono. Busca Seguridad → Dispositivos o Actividad de acceso. Si están disponibles, compara sesiones activas, navegador, fecha y ubicación. Una ciudad distinta por sí sola no confirma un acceso ajeno.", "action": "Contacta de inmediato con el banco desde la app o el número oficial de tu tarjeta. Solicita cerrar las sesiones ajenas y revisar dispositivos. Nunca compartas PIN ni códigos."}, {"title": "Contacto y recuperación", "question": "¿Reconoces los datos de contacto?", "where": "Comprueba en el perfil del banco si el teléfono, correo de recuperación y destino de avisos son correctos. No copies ningún dato financiero en LogGuard.", "action": "Avisa al banco por su canal oficial para proteger la cuenta y corregir los datos. No uses números ni enlaces de mensajes inesperados."}, {"title": "Personas autorizadas", "question": "¿Conoces a las personas con acceso?", "where": "Consulta en la app si hay cotitulares, autorizados o representantes. Si la app no muestra esta información, consulta al banco por su canal oficial.", "action": "Pide al banco que confirme el acceso y gestione las autorizaciones desconocidas. Si es una cuenta familiar o de menores, avisa al titular o tutor."}, {"title": "Permisos de terceros", "question": "¿Reconoces los servicios vinculados?", "where": "En Privacidad o Seguridad, revisa las autorizaciones de acceso a datos para aplicaciones y servicios externos. Si no aparecen, pregunta al banco antes de darlo por comprobado.", "action": "Pide al banco que revise y revoque el permiso sospechoso. Utiliza su canal oficial aunque un mensaje te pida actuar con urgencia."}, {"title": "Verificación adicional", "question": "¿Está activa la protección adicional?", "where": "En Seguridad, comprueba la verificación de acceso y las notificaciones que ofrece el banco. Si otro equipo recibe confirmaciones, vuelve a Sesiones y dispositivos.", "weak": true, "action": "Consulta al banco cómo activar la verificación adicional y los avisos de acceso. No apruebes solicitudes que no hayas iniciado."}]}, {"name": "Redes sociales", "hint": "Revisa una sola cuenta a la vez desde la app oficial. Para otra cuenta, inicia una revisión nueva.", "checks": [{"title": "Sesiones y dispositivos", "question": "¿Reconoces todas las sesiones?", "where": "En Instagram o Facebook, abre Centro de cuentas → Contraseña y seguridad → Dónde iniciaste sesión. En otras redes busca Seguridad → Sesiones. Compara hora, equipo, navegador y ubicación. Las redes móviles pueden alterar la ubicación.", "action": "Cierra cada sesión desconocida en la app oficial. Cambia la contraseña desde un dispositivo de confianza, revisa los avisos de seguridad y activa la verificación en dos pasos."}, {"title": "Recuperación", "question": "¿Controlas el correo y el teléfono?", "where": "Busca en Datos personales o Cuenta los métodos de recuperación. Comprueba si alguien añadió otro teléfono, correo o perfil que permita recuperar tu cuenta.", "action": "Verifica primero un canal propio. Corrige los datos ajenos y protege también tu correo. Si perdiste acceso, usa la asistencia de cuenta comprometida del servicio."}, {"title": "Perfiles y personas", "question": "¿Reconoces los perfiles vinculados?", "where": "Revisa cuentas enlazadas, administradores de páginas y personas que pueden publicar en tu nombre. Comprueba si autorizaste cada rol.", "action": "Retira los perfiles o permisos desconocidos desde el servicio. Si administras una página en equipo, avisa al responsable y revisad los cambios recientes."}, {"title": "Aplicaciones conectadas", "question": "¿Autorizaste las aplicaciones externas?", "where": "En Seguridad o Permisos, abre Aplicaciones y sitios web. Revisa qué herramientas pueden ver mensajes, leer datos del perfil o publicar por ti.", "action": "Revoca las aplicaciones desconocidas en la red social. Revisa los mensajes y publicaciones recientes para identificar actividad ajena."}, {"title": "Verificación en dos pasos", "question": "¿Tienes una segunda verificación activa?", "where": "En Contraseña y seguridad, revisa la autenticación en dos pasos. Comprueba que los métodos de confirmación te pertenezcan.", "weak": true, "action": "Activa el segundo factor en la aplicación oficial. Usa una contraseña única y conserva los códigos de respaldo en privado."}]}, {"name": "Otro servicio", "hint": "Consulta la seguridad de la cuenta en el sitio o la aplicación oficial. Las opciones cambian según el proveedor.", "checks": [{"title": "Sesiones y dispositivos", "question": "¿Reconoces los inicios de sesión?", "where": "En Seguridad o Actividad reciente, revisa las sesiones activas. Compara el dispositivo, navegador, hora y ubicación aproximada. Si falta información, elige Tengo dudas.", "action": "Cierra las sesiones que no reconozcas, cambia tu contraseña desde un equipo de confianza y revisa los métodos de recuperación."}, {"title": "Recuperación", "question": "¿Controlas la recuperación de tu cuenta?", "where": "Revisa los correos, teléfonos y métodos alternativos de acceso en el perfil del servicio. Comprueba si se modificaron recientemente.", "action": "Asegura un método propio antes de retirar uno desconocido. Protege el correo asociado y acude al soporte oficial si no puedes recuperar el control."}, {"title": "Usuarios y permisos", "question": "¿Autorizaste a las personas vinculadas?", "where": "Busca opciones de equipo, delegación o acceso compartido. Compara cada persona y su nivel de permiso con lo que esperabas.", "action": "Revisa la actividad reciente y retira los permisos injustificados en el servicio. En una cuenta administrada, pide ayuda a su responsable."}, {"title": "Aplicaciones conectadas", "question": "¿Conoces las integraciones activas?", "where": "En Privacidad o Seguridad, busca servicios vinculados. Comprueba qué datos pueden leer o cambiar y si todavía los necesitas.", "action": "Desconecta la integración desconocida en el proveedor y revisa si realizó cambios. Si no hay opción de revocación, contacta con el soporte oficial."}, {"title": "Verificación en dos pasos", "question": "¿Está activa la segunda verificación?", "where": "En Seguridad revisa la verificación en dos pasos. Si esta función no aparece, elige Tengo dudas y confirma qué protección ofrece el servicio.", "weak": true, "action": "Activa el segundo factor cuando esté disponible. Usa una contraseña única y guarda los códigos de recuperación en un lugar privado."}]}]</script>
+<script id="hardeningData" type="application/json">{"version": 1, "modo": "auditoria_local", "origen": "simulacion", "hallazgos": [{"id": "api_env", "categoria": "secretos", "nivel": "critica", "titulo": "Posible clave de API en un archivo .env", "detalle": "El proyecto de ejemplo incluye un .env en el historial de Git. Contiene un valor con aspecto de clave. El resumen omite su contenido.", "recomendaciones": ["Pausa la publicación. Si la clave es real, revócala o rótala en el panel oficial del proveedor y revisa su actividad.", "Guarda la nueva clave en un gestor de secretos. Excluye el .env del seguimiento de Git y añádelo a .gitignore. Usa un .env.example con valores vacíos.", "Revisa el historial con la persona responsable del repositorio antes de compartirlo. Ignorar el archivo no elimina las copias anteriores."]}, {"id": "rdp", "categoria": "puertos", "nivel": "revisar", "titulo": "Escritorio remoto en escucha", "detalle": "RDP escucha en el puerto TCP 3389 en una interfaz de red. Esto por sí solo no demuestra que se pueda acceder desde Internet.", "recomendaciones": ["Comprueba en Configuración de Windows → Sistema → Escritorio remoto si necesitas esta función y quién tiene permiso para usarla.", "Si no la usas, desactívala desde el equipo local tras confirmar que nadie depende de esa conexión. En equipos administrados, consulta al responsable."]}, {"id": "dns", "categoria": "red", "nivel": "revisar", "titulo": "DNS manual sin confirmar", "detalle": "El adaptador activo usa un DNS diferente al de la configuración de referencia. Una VPN o la red de tu centro pueden explicar el cambio.", "recomendaciones": ["En Configuración → Red e Internet, abre las propiedades de la conexión activa. Compara la asignación de DNS con la indicada por tu proveedor o administrador.", "Si el cambio no está autorizado, solicita la configuración correcta antes de modificarla. Comprueba después que la conexión funciona."]}, {"id": "tarea_inicio", "categoria": "persistencia", "nivel": "revisar", "titulo": "Tarea de inicio sin identificar", "detalle": "Una tarea programada nueva ejecuta un script al iniciar sesión. Puede pertenecer a una actualización legítima.", "recomendaciones": ["Abre el Programador de tareas y revisa el autor, los desencadenadores y las acciones sin ejecutar el script.", "Compara la fecha con tus instalaciones recientes. Si sigues sin reconocerla, pide una revisión al administrador antes de deshabilitarla."]}, {"id": "servidor_local", "categoria": "puertos", "nivel": "seguro", "titulo": "Servidor de pruebas limitado al equipo", "detalle": "El servidor de desarrollo del ejemplo solo escucha en la interfaz local. Esta comprobación se limita al alcance de la escucha.", "recomendaciones": ["Mantén el servidor limitado al equipo mientras desarrollas y ciérralo desde su aplicación cuando termines."]}, {"id": "firewall_proxy", "categoria": "red", "nivel": "seguro", "titulo": "Firewall activo y proxy sin cambios", "detalle": "El firewall protege el perfil de red activo. La configuración de proxy coincide con la referencia del ejemplo.", "recomendaciones": ["Mantén activo el firewall. Si una aplicación pide una excepción, comprueba su origen y limita el permiso al perfil necesario."]}, {"id": "extensiones", "categoria": "persistencia", "nivel": "seguro", "titulo": "Extensiones sin cambios", "detalle": "El inventario de extensiones del navegador de ejemplo coincide con la última revisión aprobada.", "recomendaciones": ["Revisa periódicamente los permisos de las extensiones instaladas desde el administrador de extensiones del navegador."]}, {"id": "plantilla", "categoria": "secretos", "nivel": "seguro", "titulo": "Plantilla de configuración sin claves", "detalle": "El archivo .env.example solo incluye nombres de variables con valores vacíos. Este resultado no cubre el resto del proyecto.", "recomendaciones": ["Conserva los valores vacíos y comprueba los archivos que vas a publicar antes de cada envío."]}]}</script>
+<script>
+{
+// Only the bundled sample is accepted. This UI has no agent or network input.
+function createHardeningReview(el) {
+  'use strict';
+  const english = document.documentElement.lang === 'en';
+  const tr = (en, es) => english ? en : es;
+  const sample = JSON.parse(el('hardeningData').textContent);
+  const rows = english ? sample.findings : sample.hallazgos.map(item => ({
+    id: item.id,
+    category: {puertos:'ports', red:'network', persistencia:'persistence', secretos:'secrets'}[item.categoria],
+    severity: {critica:'critical', revisar:'review', seguro:'safe'}[item.nivel],
+    title: item.titulo, detail: item.detalle, recommendations: item.recomendaciones
+  }));
+  const levels = {
+    critical: [tr('Critical alert','Alerta crítica'), 'tone3'],
+    review: [tr('Review','Revisar'), 'tone2'],
+    safe: [tr('Safe','Seguro'), 'tone1']
+  };
+  const categories = {
+    ports: [tr('Listening ports and services','Puertos y servicios en escucha'), 'M3 4h18v6H3zM3 14h18v6H3zM6 7h1M6 17h1'],
+    network: [tr('Network and DNS hygiene','Higiene de red y DNS'), 'M9 2h6v6H9zM3 16h6v6H3zM15 16h6v6h-6zM12 8v4M6 16v-4h12v4'],
+    persistence: [tr('Basic persistence','Persistencia básica'), 'M3 11a9 9 0 1 1 2 7M3 5v6h6M12 7v5l3 2'],
+    secrets: [tr('Locally exposed secrets','Secretos expuestos en local'), 'M5 10h14v11H5zM8 10V7a4 4 0 1 1 8 0v3M12 14v3']
+  };
+  const ordered = Object.keys(levels).flatMap(key => rows.filter(row => row.severity === key));
+  const category = el('categoryFilter');
+  let severity = 'all';
+  const node = (tag, cls, text) => {
+    const n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text !== undefined) n.textContent = text;
+    return n;
+  };
+  function icon(path) {
+    const ns = 'http://www.w3.org/2000/svg';
+    const svg = document.createElementNS(ns, 'svg');
+    const line = document.createElementNS(ns, 'path');
+    svg.setAttribute('viewBox', '0 0 24 24');
+    svg.setAttribute('aria-hidden', 'true');
+    line.setAttribute('d', path);
+    svg.append(line);
+    return svg;
+  }
+  function download(name, type, content) {
+    const link = node('a');
+    const url = URL.createObjectURL(new Blob([content], {type: type + ';charset=utf-8'}));
+    link.href = url;
+    link.download = name;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  function card(item, plan) {
+    const [label, tone] = levels[item.severity];
+    const [group, path] = categories[item.category];
+    const box = node('article', 'finding ' + tone);
+    box.dataset.id = item.id;
+    const meta = node('div', 'findingMeta');
+    const badge = node('span', 'category');
+    badge.append(icon(path), group);
+    meta.append(badge, node('span', 'risk', label));
+    box.append(meta, node('h3', '', item.title));
+    if (plan) {
+      for (const step of item.recommendations) {
+        const line = node('label', 'task');
+        const check = node('input');
+        check.type = 'checkbox';
+        check.autocomplete = 'off';
+        line.append(check, node('span', '', step));
+        box.append(line);
+      }
+    } else {
+      const more = node('details');
+      const list = node('ol');
+      for (const step of item.recommendations) list.append(node('li', '', step));
+      more.append(node('summary', '', tr('Recommended steps', 'Pasos recomendados')), list);
+      box.append(node('p', '', item.detail), more);
+    }
+    return box;
+  }
+  function filter() {
+    for (const button of el('levelFilters').children) {
+      button.setAttribute('aria-pressed', String(button.dataset.level === severity));
+    }
+    let count = 0;
+    for (const [i, box] of Array.from(el('findingList').children).entries()) {
+      const row = ordered[i];
+      box.hidden = (severity !== 'all' && row.severity !== severity) ||
+        (category.value !== 'all' && category.value !== row.category);
+      if (!box.hidden) count++;
+    }
+    el('findingCount').textContent = tr(
+      'Showing ' + count + ' of ' + rows.length + ' checks',
+      'Se muestran ' + count + ' de ' + rows.length + ' comprobaciones'
+    );
+    el('noResults').hidden = count !== 0;
+  }
+  function clearFilters() {
+    severity = 'all';
+    category.value = 'all';
+    filter();
+  }
+  function updateProgress() {
+    const list = el('planList');
+    const total = list.querySelectorAll('input').length;
+    const done = list.querySelectorAll('input:checked').length;
+    el('planMeter').max = total;
+    el('planMeter').value = done;
+    el('checkedTotal').textContent = done + ' / ' + total + tr(' steps checked',' pasos marcados');
+  }
+  function switchView(plan) {
+    if (plan && !el('planList').childElementCount) {
+      el('planList').replaceChildren(...ordered.map(item => card(item, true)));
+      updateProgress();
+    }
+    el('remediationPlan').hidden = !plan;
+    el('auditFindings').hidden = plan;
+    el(plan ? 'planTitle' : 'findingsTitle').focus({preventScroll:true});
+    window.scrollTo(0,0);
+  }
+  function open() {
+    const groups = Object.keys(categories);
+    el('coverageLabel').textContent = tr(
+      groups.length + ' categories · The plan includes all checks.',
+      groups.length + ' categorías · El plan incluye todas las comprobaciones.'
+    );
+    category.replaceChildren(new Option(tr('All categories','Todas las categorías'), 'all'));
+    for (const key of groups) category.add(new Option(categories[key][0], key));
+    el('levelFilters').replaceChildren();
+    for (const [key, [label, tone]] of Object.entries({all:[tr('All checks','Todas'),'tone0'], ...levels})) {
+      const b = node('button', tone);
+      const count = key === 'all' ? rows.length : rows.filter(row => row.severity === key).length;
+      b.dataset.level = key;
+      b.append(node('b', '', count), node('span', '', label));
+      b.onclick = () => { severity = key; filter(); };
+      el('levelFilters').append(b);
+    }
+    el('findingList').replaceChildren(...ordered.map(item => card(item, false)));
+    clearFilters();
+    el('hardeningTitle').focus({preventScroll:true});
+  }
+  function reset() {
+    el('remediationPlan').hidden = true;
+    el('auditFindings').hidden = false;
+    for (const id of ['planList','findingList','levelFilters','checkedTotal','findingCount','categoryFilter']) {
+      el(id).replaceChildren();
+    }
+    el('planMeter').value = 0;
+  }
+  category.onchange = filter;
+  el('resetFindings').onclick = clearFilters;
+  el('generatePlan').onclick = () => switchView(true);
+  el('backToFindings').onclick = () => switchView(false);
+  el('planList').onchange = updateProgress;
+  el('downloadAudit').onclick = () => download(
+    tr('audit-example.json','auditoria-ejemplo.json'), 'application/json',
+    JSON.stringify(sample, null, 2) + '\n'
+  );
+  el('savePlan').onclick = () => {
+    const lines = ['LogGuard · ' + tr('Sample remediation plan','Plan de remediación de ejemplo'),
+      tr('SIMULATION — No device was scanned or changed.', 'SIMULACIÓN — No se analizó ni modificó ningún equipo.')];
+    const boxes = el('planList').querySelectorAll('input');
+    let i = 0;
+    for (const item of ordered) {
+      lines.push('', levels[item.severity][0] + ' · ' + item.title);
+      for (const step of item.recommendations) lines.push((boxes[i++].checked ? '[x] ' : '[ ] ') + step);
+    }
+    download(tr('LogGuard-sample-plan.txt','LogGuard-plan-ejemplo.txt'), 'text/plain', lines.join('\r\n'));
+  };
+  return {open, reset};
+}
+
+(()=>{
+  'use strict';
+  const el=id=>document.getElementById(id);
+  const hardening=createHardeningReview(el);
+  const services=JSON.parse(el('catalog').textContent);
+  const labels=['Pendiente','En orden','Revisar','Alerta crítica'];
+  const response=[...document.querySelectorAll('#lgHub .answer')];
+  const normalPrivacy=el('privacyLine').textContent;
+  function empty(s){return {pos:0,values:s.checks.map(()=>0)}}
+  let current=0,records=[],summary=false;
+  const state=()=>records[current];
+  const buttons=services.map((s,i)=>{
+    const b=document.createElement('button');
+    b.textContent=s.name;
+    b.onclick=()=>{current=i;summary=false;draw()};
+    el('services').append(b);
+    return b;
+  });
+  function show(mode){
+    el('pc').hidden=mode!=='pc';
+    el('lgHub').hidden=mode==='pc';
+    el('chooseMode').hidden=mode!=='menu';
+    el('versionTag').hidden=mode!=='menu';
+    el('auditMode').hidden=mode!=='account';
+    el('toModes').hidden=mode!=='account' && mode!=='hardening';
+    el('hardening').hidden=mode!=='hardening';
+    if(mode==='hardening')hardening.open();
+    else hardening.reset();
+    el('privacyLine').textContent=mode==='account'?'No introduzcas contraseñas ni códigos. Al salir del modo se borran las respuestas de todos los servicios.':normalPrivacy;
+    if(mode==='account'){
+      current=0;summary=false;records=services.map(empty);draw();
+    }else{
+      records=[];current=0;summary=false;
+      el('points').replaceChildren();el('reportList').replaceChildren();
+      for(const id of ['hintText','hintTitle','auditStatus','auditCount','stepBadge','checkWhere','checkTitle','auditHint'])el(id).textContent='';
+      el('filled').style.width='0%';
+      el('nextStep').onclick=null;
+      buttons.forEach(b=>b.removeAttribute('aria-pressed'));
+      el('mobileStep').replaceChildren();response.forEach(b=>b.removeAttribute('aria-pressed'));
+    }
+    window.scrollTo(0,0);
+  }
+  el('pcMode').onclick=()=>show('pc');
+  el('accountMode').onclick=()=>show('account');
+  el('hardeningMode').onclick=()=>show('hardening');
+  el('toModes').onclick=()=>show('menu');
+  el('pcBack').onclick=()=>{clearData();show('menu')};
+  function navigate(i,report=false){
+    summary=report;state().pos=i;draw();
+    el('checkTitle').focus({preventScroll:true});
+    if(innerWidth<780)el('auditCard').scrollIntoView({block:'start'});
+  }
+  function mark(value){state().values[state().pos]=value;draw()}
+  response.forEach((button,i)=>button.onclick=()=>mark(i+1));
+  el('mobileStep').onchange=e=>navigate(Number(e.target.value));
+  el('summaryBtn').onclick=()=>navigate(state().pos,true);
+  el('undo').onclick=()=>mark(0);
+  el('newReview').onclick=()=>{
+    if(confirm('¿Borrar solo las respuestas de '+services[current].name+' y empezar otra revisión?')){
+      records[current]=empty(services[current]);summary=false;draw();
+    }
+  };
+  function draw(){
+    const s=services[current],{values,pos}=state(),n=values.length,item=s.checks[pos];
+    const levels=values.map((v,i)=>v===3&&s.checks[i].weak?2:v);
+    const done=values.filter(Boolean).length;
+    const score=levels.includes(3)?3:levels.includes(2)?2:done<n?0:1;
+    const priority=[3,2,0].map(level=>levels.indexOf(level)).find(i=>i!==-1);
+    const advice=i=>values[i]===3?s.checks[i].action:
+      values[i]===2?'Confirma los datos en la app oficial o con el soporte del proveedor. Si faltan datos, deja esta comprobación en revisión.':
+      values[i]===1?'Marcado según tu revisión. Si algo cambia, puedes corregir la respuesta.':
+      'Elige la opción que corresponda tras revisar el servicio. Si no puedes comprobarlo, marca Tengo dudas.';
+    buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===current)));
+    el('auditHint').textContent=s.hint;
+    el('auditStatus').className='tone'+score;
+    el('auditStatus').textContent=[done?'Revisión incompleta':'Sin revisar','Sin alertas declaradas','Revisar','Alerta crítica'][score];
+    el('auditCount').textContent=done+' de '+n+' comprobaciones';
+    el('filled').style.width=100*done/n+'%';
+    el('newReview').disabled=!done;
+    el('points').replaceChildren();el('mobileStep').replaceChildren();
+    s.checks.forEach((step,i)=>{
+      const b=document.createElement('button'),icon=document.createElement('span');
+      icon.textContent=[i+1,'✓','?','!'][levels[i]];
+      icon.className='tone'+levels[i];
+      b.setAttribute('aria-label',step.title+' · '+labels[levels[i]]);
+      b.append(icon,step.title);
+      b.onclick=()=>navigate(i);
+      if(i===pos&&!summary)b.setAttribute('aria-current','step');
+      el('points').append(b);
+      el('mobileStep').add(new Option(step.title+' · '+labels[levels[i]],String(i),false,i===pos));
+    });
+    if(summary){
+      const title=new Option('Resumen de tu revisión','',false,true);
+      title.disabled=true;
+      el('mobileStep').add(title,0);
+    }
+    el('summaryBtn').hidden=el('responseBox').hidden=el('hintBox').hidden=summary;
+    el('undo').hidden=summary||!values[pos];
+    el('nextStep').hidden=summary&&score===1;
+    el('reportList').replaceChildren();
+    el('nextStep').onclick=()=>summary?navigate(priority??0):navigate(pos===n-1?pos:pos+1,pos===n-1);
+    if(summary){
+      el('nextStep').textContent='Ver prioridad →';
+      el('stepBadge').textContent=s.name;
+      el('checkTitle').textContent='Resumen de tu revisión';
+      el('checkWhere').textContent='Las alertas se basan en tus respuestas. LogGuard no ha leído la cuenta. Un resultado sin alertas no garantiza que esté protegida.';
+      for(const level of [3,2,0,1]){
+        levels.forEach((v,i)=>{
+          if(v!==level)return;
+          const box=document.createElement('div'),h=document.createElement('b'),p=document.createElement('p'),b=document.createElement('button');
+          box.className='guide tone'+v;
+          h.className='reason';h.textContent=labels[v]+' · '+s.checks[i].title;
+          p.textContent=v===0?'Falta comprobar este punto.':advice(i);
+          b.textContent='Volver a este paso';b.onclick=()=>navigate(i);
+          box.append(h,p,b);el('reportList').append(box);
+        });
+      }
+      return;
+    }
+    el('stepBadge').textContent='PASO '+(pos+1)+' / '+item.title.toUpperCase();
+    el('checkTitle').textContent=item.question;
+    el('checkWhere').textContent=item.where;
+    response[2].textContent=item.weak?'Sin activar':'No lo reconozco';
+    response[2].className='answer tone'+(item.weak?2:3);
+    response.forEach((button,i)=>button.setAttribute('aria-pressed',String(values[pos]===i+1)));
+    el('hintBox').className='guide tone'+levels[pos];
+    el('hintTitle').textContent=labels[levels[pos]];
+    el('hintText').textContent=advice(pos);
+    el('nextStep').textContent=pos===n-1?'Ver resumen →':'Siguiente →';
+  }
+  window.addEventListener('pagehide',()=>{
+    if(!el('pc').hidden){
+      el('pick').close();
+      el('reports').close();
+      clearData();
+    }
+    show('menu');
+  });
+})();
+
+}
+</script>
+</html>

@@ -1,0 +1,54 @@
+LogGuard v0.4 | Paso 2 | Windows 10 y 11
+
+Solo se valida la configuración. Este paso no revisa los puertos del equipo,
+no abre conexiones, no cambia Windows y no genera informes.
+
+1. Abre la carpeta auditoria_tcp del repositorio. Conserva una copia
+   privada de tus reglas. El archivo de ejemplo pertenece al proyecto.
+
+2. Comprueba la estructura en el Explorador de archivos.
+
+   LogGuard
+   └── auditoria_tcp
+       ├── rules.json            Reglas editables
+       ├── comprobar.py          Validador del archivo
+       ├── tests
+       │   └── test_rules.py     Siete pruebas
+       ├── reports
+       │   └── .gitkeep          Conserva la carpeta vacía en Git
+       ├── .gitignore            Excluye informes y caché de Python
+       └── LEEME.txt             Esta guía
+
+3. Abre auditoria_tcp. En la barra de direcciones del Explorador, escribe
+   cmd y pulsa Enter. No se necesita ejecutar como administrador.
+   Ejecuta estos comandos uno por uno.
+
+   py -3.15 -B comprobar.py
+   py -3.15 -B -m unittest discover -s tests -v
+
+   Si Windows no reconoce py, comprueba que python --version muestre
+   Python 3.15 y sustituye py -3.15 por python en ambos comandos.
+   La opción -B evita que Python escriba archivos de caché.
+
+4. Con el archivo de ejemplo, el primer comando indica dos reglas válidas.
+   El segundo debe mostrar Ran 7 tests y terminar en OK.
+   Si falla el archivo, corrige el error indicado y vuelve a comprobarlo.
+
+5. Para editar rules.json, ábrelo con el Bloc de notas. Guarda en UTF-8
+   con el mismo nombre. Activa las extensiones de archivo en el Explorador
+   para evitar el nombre rules.json.txt. No uses comentarios en el JSON.
+
+   Cada clave debe ser un puerto TCP entre 1 y 65535, escrito entre comillas
+   y sin ceros iniciales. No repitas puertos ni campos.
+
+   "localhost" indica que esperas que solo escuche en el propio equipo.
+   "network" indica que esperas escucha en una interfaz de red.
+   Ninguno de los valores abre, cierra ni modifica un puerto.
+
+   Los números 3000 y 5432 son ejemplos, no resultados de tu equipo.
+   Puedes borrar las dos reglas y dejar {} si aún no tienes una política.
+   Un puerto sin regla quedará para revisión en una fase posterior.
+   Escuchar en una interfaz de red no garantiza acceso desde Internet.
+   El firewall o el router pueden impedirlo.
+
+No necesitas pip, paquetes de terceros ni conexión a Internet.

@@ -1,0 +1,156 @@
+[
+  {
+    "name": "Google and Gmail",
+    "hint": "Open Google or Gmail separately in the official app. Check that you are reviewing the right account.",
+    "checks": [
+      {
+        "title": "Sessions and devices",
+        "question": "Do you recognize all active sessions?",
+        "where": "In your Google Account, open Security → Your devices → Manage all devices. Check each session for the device, browser, time, and approximate location. A VPN can change the city shown.",
+        "action": "Select each unfamiliar session and choose Sign out. Change your password from a trusted device and check your two-step verification settings."
+      },
+      {
+        "title": "Account recovery",
+        "question": "Do you control all recovery methods?",
+        "where": "Review your recovery phone number, recovery email, and sign-in methods in your Google Account. Look for recent changes you did not authorize.",
+        "action": "Keep a verified recovery method that you control and remove unfamiliar ones. Change your password and review active sessions. If you lost access, use Google Account Recovery."
+      },
+      {
+        "title": "Forwarding and filters",
+        "question": "Do you recognize all forwarding addresses and filters?",
+        "where": "In Gmail on a computer, open Settings → See all settings. Check Forwarding and POP/IMAP, then Filters and Blocked Addresses. Look for rules that forward, hide, or delete alerts.",
+        "action": "Turn off unauthorized forwarding and remove unfamiliar filters in Gmail. Save your changes, then check delegated access and connected apps."
+      },
+      {
+        "title": "Delegated access",
+        "question": "Did you authorize every delegate?",
+        "where": "In Gmail on a computer, open Settings → See all settings → Accounts and Import. Under Grant access to your account, check who can read or send mail. If the list is empty, choose Looks good.",
+        "action": "Remove unauthorized delegates in Gmail. Check your sent mail and filters. If this is a school or work account, notify your administrator."
+      },
+      {
+        "title": "Connected apps",
+        "question": "Do you recognize every app with access?",
+        "where": "Open the third-party connections in your Google Account. Review each app and its permissions, especially access to read, change, or send email.",
+        "action": "Open the unfamiliar connection in your Google Account and remove access. Check active sessions and Gmail filters. Revoking access does not erase copies the app already received."
+      },
+      {
+        "title": "Two-step verification",
+        "question": "Is two-step verification on?",
+        "where": "Under Security → How you sign in to Google, check your second factor. If you see an unfamiliar phone or security key, flag it under Account recovery as well.",
+        "weak": true,
+        "action": "Turn on 2-Step Verification in your Google Account. Choose a method you control, keep backup codes private, and reject unexpected sign-in requests."
+      }
+    ]
+  },
+  {
+    "name": "Online banking",
+    "hint": "Use only your official banking app. If you see unauthorized access, contact your bank immediately.",
+    "checks": [
+      {
+        "title": "Sessions and devices",
+        "question": "Do you recognize all devices and sign-ins?",
+        "where": "Open your banking app directly. Look for Security → Devices or Sign-in activity. Compare active sessions, browsers, dates, and locations if available. A different city alone does not prove unauthorized access.",
+        "action": "Contact your bank immediately through the app or the official number on your card. Ask the bank to end unfamiliar sessions and review connected devices. Never share your PIN or verification codes."
+      },
+      {
+        "title": "Contact and recovery",
+        "question": "Do you recognize your contact details?",
+        "where": "In your banking profile, check your phone number, recovery email, and where alerts go. Keep all financial information out of LogGuard.",
+        "action": "Contact your bank through an official channel to secure the account and correct the details. Avoid phone numbers and links from unexpected messages."
+      },
+      {
+        "title": "Authorized users",
+        "question": "Do you recognize everyone with access?",
+        "where": "Check the app for joint account holders, authorized users, and representatives. If this information is missing, ask your bank through an official channel.",
+        "action": "Ask your bank to verify who has access and investigate unfamiliar authorizations. For a family or youth account, tell the account holder or guardian."
+      },
+      {
+        "title": "Third-party access",
+        "question": "Do you recognize the linked services?",
+        "where": "Under Privacy or Security, review data access permissions for external apps and services. If the app does not show them, confirm with your bank before marking this check complete.",
+        "action": "Ask your bank to review and revoke any unauthorized permissions. Use an official channel even if a message pressures you to act quickly."
+      },
+      {
+        "title": "Extra verification",
+        "question": "Is extra sign-in protection on?",
+        "where": "Under Security, check sign-in verification and notifications. If an unfamiliar device receives approval requests, return to Sessions and devices.",
+        "weak": true,
+        "action": "Ask your bank how to enable extra verification and sign-in alerts. Reject any request you did not initiate."
+      }
+    ]
+  },
+  {
+    "name": "Social media",
+    "hint": "Review one account at a time in the official app. Start a new review before switching accounts.",
+    "checks": [
+      {
+        "title": "Sessions and devices",
+        "question": "Do you recognize all active sessions?",
+        "where": "On Instagram or Facebook, open Accounts Center → Password and security → Where you are logged in. On other platforms, look for Security → Sessions. Compare times, devices, browsers, and locations. Mobile networks can affect location estimates.",
+        "action": "Sign out of unfamiliar sessions in the official app. Change your password from a trusted device, review security alerts, and enable two-factor authentication."
+      },
+      {
+        "title": "Account recovery",
+        "question": "Do you control the recovery email and phone?",
+        "where": "Look under Personal details or Account for recovery methods. Check for a new phone number, email, or profile that could be used to recover your account.",
+        "action": "First verify a recovery method you control. Correct unfamiliar details and secure your email account too. If you lost access, use the official help page for compromised accounts."
+      },
+      {
+        "title": "Profiles and people",
+        "question": "Do you recognize the linked profiles?",
+        "where": "Review linked accounts, page administrators, and people who can post on your behalf. Check that you approved each role.",
+        "action": "Remove unauthorized profiles or permissions in the app. If you manage a page with others, notify the administrator and review recent changes together."
+      },
+      {
+        "title": "Connected apps",
+        "question": "Did you approve all third-party apps?",
+        "where": "Under Security or Permissions, open Apps and websites. Check which tools can read messages, view profile information, or post on your behalf.",
+        "action": "Revoke access for unfamiliar apps on the platform. Check recent messages and posts for activity you did not authorize."
+      },
+      {
+        "title": "Two-step verification",
+        "question": "Is two-step verification on?",
+        "where": "Under Password and security, check two-factor authentication and verify that you control each authentication method.",
+        "weak": true,
+        "action": "Enable two-factor authentication in the official app. Use a unique password and keep backup codes private."
+      }
+    ]
+  },
+  {
+    "name": "Other service",
+    "hint": "Review security settings on the official website or in the official app. Options vary by provider.",
+    "checks": [
+      {
+        "title": "Sessions and devices",
+        "question": "Do you recognize the sign-ins?",
+        "where": "Under Security or Recent activity, review active sessions. Compare devices, browsers, times, and approximate locations. If details are missing, choose Unsure.",
+        "action": "Sign out of unfamiliar sessions, change your password from a trusted device, and review your recovery methods."
+      },
+      {
+        "title": "Account recovery",
+        "question": "Do you control all recovery methods?",
+        "where": "Check the email addresses, phone numbers, and alternative sign-in methods listed in your profile. Look for recent changes.",
+        "action": "Verify a recovery method you control before removing an unfamiliar one. Secure the linked email account and contact official support if you cannot regain access."
+      },
+      {
+        "title": "Users and permissions",
+        "question": "Did you authorize everyone with access?",
+        "where": "Check team, delegation, and sharing settings. Verify each person and their permission level.",
+        "action": "Review recent activity and remove permissions that are no longer justified. For a managed account, ask the administrator for help."
+      },
+      {
+        "title": "Connected apps",
+        "question": "Do you recognize all active integrations?",
+        "where": "Under Privacy or Security, review linked services. Check which data they can read or change and whether you still need them.",
+        "action": "Disconnect unfamiliar integrations in the service settings and review any changes they made. If you cannot revoke access, contact official support."
+      },
+      {
+        "title": "Two-step verification",
+        "question": "Is two-step verification on?",
+        "where": "Check for two-step verification under Security. If it is missing, choose Unsure and ask the provider which protections are available.",
+        "weak": true,
+        "action": "Enable a second factor if available. Use a unique password and store recovery codes in a private place."
+      }
+    ]
+  }
+]

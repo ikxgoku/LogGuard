@@ -1,0 +1,92 @@
+{
+  "version": 1,
+  "modo": "auditoria_local",
+  "origen": "simulacion",
+  "hallazgos": [
+    {
+      "id": "api_env",
+      "categoria": "secretos",
+      "nivel": "critica",
+      "titulo": "Posible clave de API en un archivo .env",
+      "detalle": "El proyecto de ejemplo incluye un .env en el historial de Git. Contiene un valor con aspecto de clave. El resumen omite su contenido.",
+      "recomendaciones": [
+        "Pausa la publicación. Si la clave es real, revócala o rótala en el panel oficial del proveedor y revisa su actividad.",
+        "Guarda la nueva clave en un gestor de secretos. Excluye el .env del seguimiento de Git y añádelo a .gitignore. Usa un .env.example con valores vacíos.",
+        "Revisa el historial con la persona responsable del repositorio antes de compartirlo. Ignorar el archivo no elimina las copias anteriores."
+      ]
+    },
+    {
+      "id": "rdp",
+      "categoria": "puertos",
+      "nivel": "revisar",
+      "titulo": "Escritorio remoto en escucha",
+      "detalle": "RDP escucha en el puerto TCP 3389 en una interfaz de red. Esto por sí solo no demuestra que se pueda acceder desde Internet.",
+      "recomendaciones": [
+        "Comprueba en Configuración de Windows → Sistema → Escritorio remoto si necesitas esta función y quién tiene permiso para usarla.",
+        "Si no la usas, desactívala desde el equipo local tras confirmar que nadie depende de esa conexión. En equipos administrados, consulta al responsable."
+      ]
+    },
+    {
+      "id": "dns",
+      "categoria": "red",
+      "nivel": "revisar",
+      "titulo": "DNS manual sin confirmar",
+      "detalle": "El adaptador activo usa un DNS diferente al de la configuración de referencia. Una VPN o la red de tu centro pueden explicar el cambio.",
+      "recomendaciones": [
+        "En Configuración → Red e Internet, abre las propiedades de la conexión activa. Compara la asignación de DNS con la indicada por tu proveedor o administrador.",
+        "Si el cambio no está autorizado, solicita la configuración correcta antes de modificarla. Comprueba después que la conexión funciona."
+      ]
+    },
+    {
+      "id": "tarea_inicio",
+      "categoria": "persistencia",
+      "nivel": "revisar",
+      "titulo": "Tarea de inicio sin identificar",
+      "detalle": "Una tarea programada nueva ejecuta un script al iniciar sesión. Puede pertenecer a una actualización legítima.",
+      "recomendaciones": [
+        "Abre el Programador de tareas y revisa el autor, los desencadenadores y las acciones sin ejecutar el script.",
+        "Compara la fecha con tus instalaciones recientes. Si sigues sin reconocerla, pide una revisión al administrador antes de deshabilitarla."
+      ]
+    },
+    {
+      "id": "servidor_local",
+      "categoria": "puertos",
+      "nivel": "seguro",
+      "titulo": "Servidor de pruebas limitado al equipo",
+      "detalle": "El servidor de desarrollo del ejemplo solo escucha en la interfaz local. Esta comprobación se limita al alcance de la escucha.",
+      "recomendaciones": [
+        "Mantén el servidor limitado al equipo mientras desarrollas y ciérralo desde su aplicación cuando termines."
+      ]
+    },
+    {
+      "id": "firewall_proxy",
+      "categoria": "red",
+      "nivel": "seguro",
+      "titulo": "Firewall activo y proxy sin cambios",
+      "detalle": "El firewall protege el perfil de red activo. La configuración de proxy coincide con la referencia del ejemplo.",
+      "recomendaciones": [
+        "Mantén activo el firewall. Si una aplicación pide una excepción, comprueba su origen y limita el permiso al perfil necesario."
+      ]
+    },
+    {
+      "id": "extensiones",
+      "categoria": "persistencia",
+      "nivel": "seguro",
+      "titulo": "Extensiones sin cambios",
+      "detalle": "El inventario de extensiones del navegador de ejemplo coincide con la última revisión aprobada.",
+      "recomendaciones": [
+        "Revisa periódicamente los permisos de las extensiones instaladas desde el administrador de extensiones del navegador."
+      ]
+    },
+    {
+      "id": "plantilla",
+      "categoria": "secretos",
+      "nivel": "seguro",
+      "titulo": "Plantilla de configuración sin claves",
+      "detalle": "El archivo .env.example solo incluye nombres de variables con valores vacíos. Este resultado no cubre el resto del proyecto.",
+      "recomendaciones": [
+        "Conserva los valores vacíos y comprueba los archivos que vas a publicar antes de cada envío."
+      ]
+    }
+  ]
+}

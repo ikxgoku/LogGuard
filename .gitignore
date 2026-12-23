@@ -1,0 +1,34 @@
+# Reportes locales
+/reports/*
+!/reports/.gitkeep
+
+# Registros locales, salvo los tres ejemplos ficticios
+*.log
+!/samples/normal.log
+!/samples/suspicious.log
+!/samples/mixed.log
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Local input, generated exports and credential files
+*.csv
+*.xml
+*.evtx
+*.etl
+*.pem
+*.key
+*.pfx
+*.p12
+.env
+.env.*
+*.exe
+*.pdb
+*.zip
+LogGuard-*.json
+LogGuard-*.txt
+LogGuard-[0-9]*.html
+.DS_Store
+.vs/

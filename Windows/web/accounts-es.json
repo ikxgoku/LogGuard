@@ -1,0 +1,156 @@
+[
+  {
+    "name": "Google y Gmail",
+    "hint": "Abre Google o Gmail por tu cuenta desde la aplicación oficial. Comprueba que sea la cuenta correcta.",
+    "checks": [
+      {
+        "title": "Sesiones y dispositivos",
+        "question": "¿Reconoces las sesiones abiertas?",
+        "where": "En Google, entra en Seguridad → Tus dispositivos → Gestionar todos los dispositivos. Abre cada sesión activa y compara equipo, navegador, hora y ubicación aproximada. Una VPN puede cambiar la ciudad.",
+        "action": "En el dispositivo desconocido, elige Cerrar sesión. Repite para cada sesión extraña, cambia la contraseña desde un equipo de confianza y comprueba el segundo factor."
+      },
+      {
+        "title": "Recuperación",
+        "question": "¿Son tuyos los métodos de recuperación?",
+        "where": "En tu cuenta de Google revisa el teléfono, el correo de recuperación y los métodos para iniciar sesión. Comprueba si hay cambios recientes que no autorizaste.",
+        "action": "Conserva un método propio verificado y retira los desconocidos. Cambia tu contraseña y revisa las sesiones. Si perdiste el acceso, usa la recuperación oficial de Google."
+      },
+      {
+        "title": "Reenvío y filtros",
+        "question": "¿Reconoces los destinos y las reglas?",
+        "where": "En Gmail para ordenador, abre Configuración → Ver todos los ajustes. Comprueba Reenvío y POP/IMAP y luego Filtros y direcciones bloqueadas. Busca reglas que reenvíen, oculten o eliminen avisos.",
+        "action": "Desactiva el reenvío no autorizado y quita los filtros extraños desde Gmail. Guarda los cambios y revisa el acceso delegado y las aplicaciones conectadas."
+      },
+      {
+        "title": "Acceso delegado",
+        "question": "¿Autorizaste a todos los delegados?",
+        "where": "En Gmail para ordenador, abre Configuración → Ver todos los ajustes → Cuentas e importación. En Conceder acceso a tu cuenta, revisa quién puede leer o enviar correos. Si la lista está vacía, marca Todo en orden.",
+        "action": "Retira en Gmail el acceso que no autorizaste. Revisa los enviados y los filtros. En una cuenta escolar o de trabajo, comunícalo al administrador."
+      },
+      {
+        "title": "Aplicaciones conectadas",
+        "question": "¿Reconoces las aplicaciones con acceso?",
+        "where": "En Conexiones con terceros de Google, abre cada aplicación y revisa sus permisos, en especial para leer, modificar o enviar correo.",
+        "action": "Abre la conexión sospechosa en Google y retira el acceso. Comprueba las sesiones y las reglas de Gmail. Revocar el permiso no borra las copias que el tercero ya haya recibido."
+      },
+      {
+        "title": "Verificación en dos pasos",
+        "question": "¿Tienes una segunda verificación activa?",
+        "where": "En Seguridad → Cómo inicias sesión en Google, verifica el segundo factor. Si aparece un teléfono o una llave ajena, marca también un problema en Recuperación.",
+        "weak": true,
+        "action": "Activa la verificación en dos pasos desde Google. Elige un método que controles, guarda los códigos de respaldo en privado y rechaza avisos que no hayas iniciado."
+      }
+    ]
+  },
+  {
+    "name": "Banca en línea",
+    "hint": "Usa solo la aplicación oficial de tu banco. Si detectas un acceso ajeno, contacta con el banco de inmediato.",
+    "checks": [
+      {
+        "title": "Sesiones y dispositivos",
+        "question": "¿Reconoces los equipos y accesos?",
+        "where": "Abre la app del banco desde su icono. Busca Seguridad → Dispositivos o Actividad de acceso. Si están disponibles, compara sesiones activas, navegador, fecha y ubicación. Una ciudad distinta por sí sola no confirma un acceso ajeno.",
+        "action": "Contacta de inmediato con el banco desde la app o el número oficial de tu tarjeta. Solicita cerrar las sesiones ajenas y revisar dispositivos. Nunca compartas PIN ni códigos."
+      },
+      {
+        "title": "Contacto y recuperación",
+        "question": "¿Reconoces los datos de contacto?",
+        "where": "Comprueba en el perfil del banco si el teléfono, correo de recuperación y destino de avisos son correctos. No copies ningún dato financiero en LogGuard.",
+        "action": "Avisa al banco por su canal oficial para proteger la cuenta y corregir los datos. No uses números ni enlaces de mensajes inesperados."
+      },
+      {
+        "title": "Personas autorizadas",
+        "question": "¿Conoces a las personas con acceso?",
+        "where": "Consulta en la app si hay cotitulares, autorizados o representantes. Si la app no muestra esta información, consulta al banco por su canal oficial.",
+        "action": "Pide al banco que confirme el acceso y gestione las autorizaciones desconocidas. Si es una cuenta familiar o de menores, avisa al titular o tutor."
+      },
+      {
+        "title": "Permisos de terceros",
+        "question": "¿Reconoces los servicios vinculados?",
+        "where": "En Privacidad o Seguridad, revisa las autorizaciones de acceso a datos para aplicaciones y servicios externos. Si no aparecen, pregunta al banco antes de darlo por comprobado.",
+        "action": "Pide al banco que revise y revoque el permiso sospechoso. Utiliza su canal oficial aunque un mensaje te pida actuar con urgencia."
+      },
+      {
+        "title": "Verificación adicional",
+        "question": "¿Está activa la protección adicional?",
+        "where": "En Seguridad, comprueba la verificación de acceso y las notificaciones que ofrece el banco. Si otro equipo recibe confirmaciones, vuelve a Sesiones y dispositivos.",
+        "weak": true,
+        "action": "Consulta al banco cómo activar la verificación adicional y los avisos de acceso. No apruebes solicitudes que no hayas iniciado."
+      }
+    ]
+  },
+  {
+    "name": "Redes sociales",
+    "hint": "Revisa una sola cuenta a la vez desde la app oficial. Para otra cuenta, inicia una revisión nueva.",
+    "checks": [
+      {
+        "title": "Sesiones y dispositivos",
+        "question": "¿Reconoces todas las sesiones?",
+        "where": "En Instagram o Facebook, abre Centro de cuentas → Contraseña y seguridad → Dónde iniciaste sesión. En otras redes busca Seguridad → Sesiones. Compara hora, equipo, navegador y ubicación. Las redes móviles pueden alterar la ubicación.",
+        "action": "Cierra cada sesión desconocida en la app oficial. Cambia la contraseña desde un dispositivo de confianza, revisa los avisos de seguridad y activa la verificación en dos pasos."
+      },
+      {
+        "title": "Recuperación",
+        "question": "¿Controlas el correo y el teléfono?",
+        "where": "Busca en Datos personales o Cuenta los métodos de recuperación. Comprueba si alguien añadió otro teléfono, correo o perfil que permita recuperar tu cuenta.",
+        "action": "Verifica primero un canal propio. Corrige los datos ajenos y protege también tu correo. Si perdiste acceso, usa la asistencia de cuenta comprometida del servicio."
+      },
+      {
+        "title": "Perfiles y personas",
+        "question": "¿Reconoces los perfiles vinculados?",
+        "where": "Revisa cuentas enlazadas, administradores de páginas y personas que pueden publicar en tu nombre. Comprueba si autorizaste cada rol.",
+        "action": "Retira los perfiles o permisos desconocidos desde el servicio. Si administras una página en equipo, avisa al responsable y revisad los cambios recientes."
+      },
+      {
+        "title": "Aplicaciones conectadas",
+        "question": "¿Autorizaste las aplicaciones externas?",
+        "where": "En Seguridad o Permisos, abre Aplicaciones y sitios web. Revisa qué herramientas pueden ver mensajes, leer datos del perfil o publicar por ti.",
+        "action": "Revoca las aplicaciones desconocidas en la red social. Revisa los mensajes y publicaciones recientes para identificar actividad ajena."
+      },
+      {
+        "title": "Verificación en dos pasos",
+        "question": "¿Tienes una segunda verificación activa?",
+        "where": "En Contraseña y seguridad, revisa la autenticación en dos pasos. Comprueba que los métodos de confirmación te pertenezcan.",
+        "weak": true,
+        "action": "Activa el segundo factor en la aplicación oficial. Usa una contraseña única y conserva los códigos de respaldo en privado."
+      }
+    ]
+  },
+  {
+    "name": "Otro servicio",
+    "hint": "Consulta la seguridad de la cuenta en el sitio o la aplicación oficial. Las opciones cambian según el proveedor.",
+    "checks": [
+      {
+        "title": "Sesiones y dispositivos",
+        "question": "¿Reconoces los inicios de sesión?",
+        "where": "En Seguridad o Actividad reciente, revisa las sesiones activas. Compara el dispositivo, navegador, hora y ubicación aproximada. Si falta información, elige Tengo dudas.",
+        "action": "Cierra las sesiones que no reconozcas, cambia tu contraseña desde un equipo de confianza y revisa los métodos de recuperación."
+      },
+      {
+        "title": "Recuperación",
+        "question": "¿Controlas la recuperación de tu cuenta?",
+        "where": "Revisa los correos, teléfonos y métodos alternativos de acceso en el perfil del servicio. Comprueba si se modificaron recientemente.",
+        "action": "Asegura un método propio antes de retirar uno desconocido. Protege el correo asociado y acude al soporte oficial si no puedes recuperar el control."
+      },
+      {
+        "title": "Usuarios y permisos",
+        "question": "¿Autorizaste a las personas vinculadas?",
+        "where": "Busca opciones de equipo, delegación o acceso compartido. Compara cada persona y su nivel de permiso con lo que esperabas.",
+        "action": "Revisa la actividad reciente y retira los permisos injustificados en el servicio. En una cuenta administrada, pide ayuda a su responsable."
+      },
+      {
+        "title": "Aplicaciones conectadas",
+        "question": "¿Conoces las integraciones activas?",
+        "where": "En Privacidad o Seguridad, busca servicios vinculados. Comprueba qué datos pueden leer o cambiar y si todavía los necesitas.",
+        "action": "Desconecta la integración desconocida en el proveedor y revisa si realizó cambios. Si no hay opción de revocación, contacta con el soporte oficial."
+      },
+      {
+        "title": "Verificación en dos pasos",
+        "question": "¿Está activa la segunda verificación?",
+        "where": "En Seguridad revisa la verificación en dos pasos. Si esta función no aparece, elige Tengo dudas y confirma qué protección ofrece el servicio.",
+        "weak": true,
+        "action": "Activa el segundo factor cuando esté disponible. Usa una contraseña única y guarda los códigos de recuperación en un lugar privado."
+      }
+    ]
+  }
+]

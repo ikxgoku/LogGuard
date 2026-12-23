@@ -1,0 +1,96 @@
+<style>
+#hardening{--line:#2b415c;--panel:#122339}
+#hardening h1{font-size:clamp(26px,3vw,34px);text-wrap:balance}
+#hardening :is(h1,h2):focus{outline:none}
+#hardening .simulated{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:14px 0 24px;font-size:15px}
+#hardening .simulated b{display:inline-flex;align-items:center;gap:7px;font-size:13px;color:#d3c4ff;background:#2b2e52;border:1px solid #524a80;border-radius:7px;padding:5px 10px}
+#hardening .actions,#hardening .sectionHead,#hardening .findingMeta,#hardening .actionGroup{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+#hardening .actions,#hardening .sectionHead,#hardening .findingMeta{justify-content:space-between}
+#hardening .sectionHead{margin:22px 0 14px}
+#hardening .actions p,#hardening .sectionHead p{font-size:14px}
+#hardening .sectionHead select{padding:9px 13px;font-size:14px}
+#hardening .totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 22px}
+#hardening .totals button{padding:15px 18px;gap:10px;border:1px solid var(--line);border-radius:12px;background:var(--panel);justify-content:flex-start;align-items:center;color:var(--shade);text-align:left}
+#hardening .totals button:is([aria-pressed=true],:hover){border-color:var(--shade);background:#19314a;color:var(--shade)}
+#hardening .totals button b{font-size:28px;line-height:1.2;font-variant-numeric:tabular-nums}
+#hardening .totals button:first-child{--shade:var(--cyan)}
+#hardening #findingList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#hardening .finding{padding:20px 22px 22px;background:var(--panel);border:1px solid var(--line);border-radius:14px}
+#hardening .findingMeta{gap:7px}
+#hardening .category{display:inline-flex;gap:9px;align-items:center;font-size:13px;color:#b7cce2;font-weight:550}
+#hardening .category svg{color:var(--cyan);width:19px;height:19px}
+#hardening .risk{display:inline-flex;align-items:center;gap:7px;color:var(--shade);font-size:13px;font-weight:680}
+#hardening .risk::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--shade)}
+#hardening h3{font-size:18px;line-height:1.3;margin:15px 0 8px;letter-spacing:-.3px}
+#hardening .finding p{font-size:15px;line-height:1.55}
+#hardening .finding details{border:0;background:transparent;margin:13px 0 0}
+#hardening .finding summary{display:inline-flex;font-size:14px;padding:0;gap:10px;color:var(--cyan)}
+#hardening .finding summary:after{height:6px;width:6px;border-color:var(--cyan);border-width:0 1.5px 1.5px 0}
+#hardening .finding ol{margin:10px 0 0;font-size:15px}
+#hardening .finding li:last-child{margin-bottom:0}
+#hardening #noResults{padding:22px;background:var(--panel);border-radius:13px}
+#hardening #noResults button{margin-top:14px}
+#hardening #planList{display:grid;gap:14px}
+#hardening .progress{display:flex;gap:14px;align-items:center;margin:18px 0}
+#hardening progress{flex:1;height:8px;accent-color:var(--cyan);min-width:0}
+#hardening .progress span{font-size:14px;color:var(--cyan)}
+#hardening .task{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.55;padding:12px 0;cursor:pointer;color:#d2e1f2;border-top:1px solid var(--line)}
+#hardening .task:first-of-type{border:0;padding-top:6px}
+#hardening .task:last-child{padding-bottom:0}
+#hardening input[type=checkbox]{flex:none;accent-color:var(--cyan);height:18px;width:18px;margin:3px 0;cursor:pointer}
+#hardening input:checked+span{color:#92dcbd}
+#hardening :is(input,summary,select):focus-visible{outline:2px solid white;outline-offset:3px}
+@media(max-width:920px){
+ #hardening .totals button{padding:12px;gap:8px}
+ #hardening .totals button b{font-size:23px}
+ #hardening #findingList{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+ #hardening .totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0 0 15px}
+ #hardening .totals button{padding:11px 9px;font-size:13px}
+ #hardening .simulated{margin-bottom:16px;font-size:14px;gap:8px}
+ #hardening .actionGroup,#hardening .actionGroup button{width:100%}
+ #hardening .actionGroup button{padding:11px 8px}
+ #hardening .sectionHead select{width:100%}
+ #hardening .finding{padding:16px}
+ #hardening .sectionHead{margin-top:18px}
+}
+</style>
+<section id="hardening" aria-labelledby="hardeningTitle" hidden>
+  <h1 id="hardeningTitle" tabindex="-1">Auditoría de Superficie y Hardening Local</h1>
+  <p class="simulated"><b><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 3h6M10 3v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>Simulación</b>Datos ficticios. LogGuard no ha leído los puertos, ajustes ni archivos de tu PC.</p>
+  <section id="auditFindings" aria-labelledby="findingsTitle">
+    <div class="totals" id="levelFilters" role="group" aria-label="Filtrar por nivel"></div>
+    <div class="actions">
+      <div>
+        <h2 id="findingsTitle" tabindex="-1">Resultados del ejemplo</h2>
+        <p id="coverageLabel"></p>
+      </div>
+      <div class="actionGroup">
+        <button class="primary" id="generatePlan" aria-controls="remediationPlan">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m2 6 2 2 3-4M10 6h12M2 12l2 2 3-4M10 12h12M2 18l2 2 3-4M10 18h12"/></svg>Generar plan de remediación
+        </button>
+        <button id="downloadAudit"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2v13m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Descargar JSON</button>
+      </div>
+    </div>
+    <div class="sectionHead">
+      <p id="findingCount" role="status"></p>
+      <select id="categoryFilter" aria-label="Filtrar por categoría"></select>
+    </div>
+    <div id="findingList"></div>
+    <div id="noResults" hidden><p>No hay resultados que coincidan con ambos filtros.</p><button id="resetFindings">Quitar filtros</button></div>
+  </section>
+  <section id="remediationPlan" hidden aria-labelledby="planTitle">
+    <div class="actions">
+      <h2 id="planTitle" tabindex="-1">Plan de remediación</h2>
+      <div class="actionGroup">
+        <button class="primary" id="backToFindings">← Volver a los hallazgos</button>
+        <button id="savePlan">Guardar plan TXT</button>
+      </div>
+    </div>
+    <div class="progress"><progress id="planMeter" aria-label="Pasos marcados"></progress><span id="checkedTotal" role="status"></span></div>
+    <p>El plan incluye todas las comprobaciones, primero las críticas. Marcar un paso no cambia tu equipo. Al salir se borran las marcas.</p>
+    <div class="sectionHead"><h3>Pasos por prioridad</h3></div>
+    <div id="planList"></div>
+  </section>
+</section>

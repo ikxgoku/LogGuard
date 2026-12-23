@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.ico binary
+*.png binary
+*.html linguist-generated=false
+LogGuard-Modos.html linguist-generated=true
+LogGuard-EN.html linguist-generated=true

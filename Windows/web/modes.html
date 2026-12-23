@@ -1,0 +1,126 @@
+<style>
+#lgHub{font-family:"Segoe UI",system-ui,sans-serif;margin-top:32px;width:min(91%,1152px)}
+#lgHub:has(#auditMode:not([hidden])){max-width:990px}
+#lgHub .lgbar{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #25374e;padding-bottom:22px}
+#lgHub [hidden],#pc[hidden]{display:none!important}
+#lgHub h1{margin:30px 0 8px;font-size:clamp(27px,4vw,36px)}
+#lgHub p{margin:0;color:#b0c3da}
+#lgHub h2{font-size:23px;letter-spacing:-.45px;line-height:1.3}
+#lgHub .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:30px 0 22px}
+#lgHub .box{background:#122339;border:1px solid #2b415c;border-radius:17px;padding:clamp(19px,3vw,32px);min-width:0}
+#lgHub .modes .box{display:flex;flex-direction:column;gap:12px;padding:clamp(21px,2.15vw,28px)}
+#lgHub .modes button{margin-top:6px;justify-content:center;padding:14px 10px;font-size:16px}
+#lgHub .modes h2{text-wrap:balance}
+#lgHub .modes p{flex:1}
+#lgHub .kicker{display:flex;align-items:center;gap:13px;color:var(--cyan);font-size:13px;font-weight:700;letter-spacing:1px}
+#lgHub .modes svg{flex:none;background:#1b344e;border-radius:11px;width:50px;height:50px;padding:11px}
+#lgHub .modes .kicker{margin-bottom:10px;font-size:12px;letter-spacing:.8px}
+#lgHub .modes article:nth-child(2) .kicker{color:#68e3b7}
+#lgHub .modes article:last-child .kicker{color:#c0adff}
+#lgHub .modes article:last-child svg{background:#2b2e52}
+#lgHub .modes .modeNote{color:#b8cee6;font-size:13px;display:flex;gap:8px;align-items:center;margin-top:5px}
+#lgHub .modes .modeNote::before{content:"";width:6px;height:6px;background:var(--dot,var(--cyan));border-radius:50%}
+#lgHub .modes article:nth-child(2){--dot:#68e3b7}
+#lgHub .modes article:last-child{--dot:#c0adff}
+@media(min-width:781px) and (max-width:1099px){
+ #lgHub .modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #lgHub .modes article:last-child{grid-column:1/-1;display:grid;grid-template-columns:1fr 210px;align-items:center;column-gap:20px}
+ #lgHub .modes article:last-child .kicker{grid-column:1/-1;margin-bottom:0}
+ #lgHub .modes article:last-child .modeNote{grid-row:2;grid-column:2;justify-content:center}
+ #lgHub .modes article:last-child button{margin:0}
+}
+#lgHub .v{font-size:14px;color:#aec7df}
+#lgHub .providers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 14px}
+#lgHub button{font-size:14px;padding:11px 15px;justify-content:center}
+#lgHub :is(button,a):focus-visible{outline:3px solid #fff;outline-offset:3px}
+#lgHub .providers button{padding:11px 4px}
+#lgHub :is(button[aria-pressed=true],button[aria-current=step]){border-color:var(--cyan);color:var(--cyan);background:#16324a}
+#lgHub .bodyGrid{display:grid;grid-template-columns:29% 1fr;gap:20px;margin-top:22px;align-items:start}
+#lgHub #auditStatus{font-size:21px;margin:0;letter-spacing:-.45px;font-weight:680}
+#lgHub #auditHint,#lgHub #auditCount{font-size:14px}
+#lgHub .meter{height:4px;margin:12px 0 18px;border-radius:8px;background:#233950}
+#lgHub #filled{height:100%;background:var(--cyan);border-radius:inherit}
+#lgHub #points{display:grid;gap:7px}
+#lgHub #points button{justify-content:flex-start;text-align:left;padding:10px 11px}
+#lgHub #points span{font-weight:bold;width:20px;flex:none;text-align:center;color:var(--shade);font-size:15px}
+#lgHub .tone0{--shade:#b6cade}#lgHub .tone1{--shade:#68e3b7}#lgHub .tone2{--shade:#ffc561}#lgHub .tone3{--shade:#ff888b}
+#lgHub #auditStatus,#lgHub #hintTitle,#lgHub .reason{color:var(--shade)}
+#lgHub .answer[aria-pressed=true]{color:var(--shade);border-color:var(--shade);background:#0d1c2c}
+#lgHub #newReview{width:100%;margin-top:17px;color:var(--dim)}
+#lgHub #checkHead{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap}
+#lgHub #checkTitle{margin:22px 0 10px}
+#lgHub .responses{display:flex;gap:8px;flex-wrap:wrap;margin:23px 0}
+#lgHub .responses button{flex:1;padding:12px 8px;white-space:nowrap}
+#lgHub #hintText{font-size:15px;color:#e1ecfa}
+#lgHub .guide{background:#0e1b2e;border-radius:11px;padding:17px 18px;line-height:1.5;margin:17px 0 0;border-left:3px solid var(--shade)}
+#lgHub .guide b{display:block;margin-bottom:6px}
+#lgHub .bottom{display:flex;gap:10px;align-items:center;margin-top:25px;flex-wrap:wrap}
+#lgHub #nextStep{margin-left:auto}
+#lgHub #undo{font-weight:400;color:var(--dim)}
+#lgHub #reportList p{font-size:15px}
+#lgHub #reportList button{margin-top:10px;padding:6px 12px}
+#lgHub .privacy{margin:26px 0;border-top:1px solid #263b54;padding:20px 0;display:flex;align-items:flex-start;gap:10px;font-size:14px;line-height:1.6}
+#lgHub .privacy svg{color:#68e3b7;flex:none;margin-top:2px}
+#lgHub #mobileStep{display:none}
+#lgHub button[disabled]{opacity:.55}
+@media(max-width:780px){
+ #lgHub{margin-top:18px}#lgHub .lgbar{padding-bottom:14px}
+ #lgHub .modes{gap:12px;grid-template-columns:1fr;margin-top:20px}
+ #lgHub .modes .kicker{margin-bottom:0}#lgHub .modes .box{gap:8px}
+ #lgHub .providers{grid-template-columns:repeat(2,1fr);gap:6px;margin-top:14px}
+ #lgHub .bodyGrid{display:block;margin-top:12px}
+ #lgHub #points{display:none}#lgHub #mobileStep{display:block;width:100%}
+ #lgHub .meter{margin:8px 0 12px}#lgHub #newReview{margin:8px 0;width:auto;border:0;padding:4px 0}
+ #lgHub h2{font-size:20px}#lgHub .bottom{gap:6px}#lgHub .bottom button{padding:9px 10px;font-size:13px}
+ #lgHub .responses{margin:16px 0}#lgHub .responses button{font-size:13px}
+ #lgHub #checkTitle{margin-top:12px}#lgHub .privacy{margin-top:12px}#lgHub .v{font-size:12px}
+ #pc nav{flex-wrap:wrap}
+}
+</style>
+<main id="lgHub">
+<div class="lgbar"><div class="brand"><svg viewBox="0 0 28 32"><path d="M14 2 26 6v9q0 9-12 15Q2 24 2 15V6Z"/><path d="M7 16h4l2-6 3 11 2-5h3"/></svg>LogGuard</div>
+<span id="versionTag" class="v">Web · v0.3.1</span><button id="toModes" hidden>← Modos</button></div>
+<section id="chooseMode">
+<h1>Elige un modo</h1><p>Cada revisión tiene sus propios datos y resultados.</p>
+<div class="modes">
+<article class="box"><div class="kicker"><svg viewBox="0 0 24 24"><rect x="2" y="3" rx="2" width="20" height="14"/><path d="M12 17v4M7 21h10"/></svg>MODO PRINCIPAL</div>
+<h2>Seguridad de mi PC</h2><p>Busca intentos repetidos de inicio de sesión y accesos posteriores en los registros de Windows o Linux.</p>
+<span class="modeNote">Archivo local o ejemplo</span>
+<button class="primary" id="pcMode">Abrir modo PC</button></article>
+<article class="box"><div class="kicker"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="5"/><path d="M3 21c0-10 18-10 18 0"/></svg>REVISIÓN GUIADA</div>
+<h2>Cuentas y accesos</h2><p>Revisa sesiones, recuperación y permisos en las aplicaciones oficiales de correo, banca y redes sociales.</p>
+<span class="modeNote">Revisión paso a paso</span>
+<button class="primary" id="accountMode">Revisar mis cuentas</button></article>
+<article class="box">
+<div class="kicker"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2 3 5v6c0 5.5 3.8 9.3 9 11 5.2-1.7 9-5.5 9-11V5Z"/><path d="m8 12 2.7 2.7L16 9"/></svg><span>MODO HACKING ÉTICO (DEFENSIVO)</span></div>
+<h2>Auditoría de Superficie y Hardening Local</h2>
+<p>Revisa puertos abiertos, configuraciones de red/firewall, persistencia básica y posibles secretos expuestos en tu PC local para reducir tu superficie de ataque.</p>
+<span class="modeNote" id="simulationNote">Simulación con datos ficticios</span>
+<button class="primary" id="hardeningMode" aria-describedby="simulationNote">Iniciar auditoría</button>
+</article>
+</div></section>
+<!-- HARDENING_PANEL -->
+<section id="auditMode" hidden>
+<h1>Cuentas y accesos</h1>
+<p>Revisión guiada. Tú compruebas la cuenta en el servicio oficial y LogGuard te orienta según tus respuestas.</p>
+<div id="services" class="providers" role="group" aria-label="Elegir servicio"></div>
+<p id="auditHint"></p>
+<div class="bodyGrid"><aside>
+<div aria-live="polite"><div id="auditStatus"></div><p id="auditCount"></p></div>
+<div class="meter"><div id="filled"></div></div>
+<div id="points"></div><select id="mobileStep" aria-label="Elegir comprobación"></select>
+<button id="newReview">Nueva revisión</button>
+</aside>
+<article id="auditCard" class="box">
+<div id="checkHead"><div id="stepBadge" class="kicker"></div></div>
+<h2 id="checkTitle" tabindex="-1"></h2><p id="checkWhere"></p>
+<div class="responses" id="responseBox" role="group" aria-label="Tu valoración">
+<button class="answer tone1">Todo en orden</button><button class="answer tone2">Tengo dudas</button><button class="answer tone3">No lo reconozco</button>
+</div>
+<div id="hintBox" aria-live="polite"><b id="hintTitle"></b><div id="hintText"></div></div>
+<div id="reportList"></div>
+<div class="bottom"><button id="summaryBtn">Resumen</button><button id="undo" hidden>Desmarcar</button><button class="primary" id="nextStep">Siguiente →</button></div>
+</article>
+</div></section>
+<p class="privacy"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg><span id="privacyLine">LogGuard analiza los registros y las respuestas en tu navegador. Nunca introduzcas contraseñas, PIN ni códigos de verificación.</span></p>
+</main>

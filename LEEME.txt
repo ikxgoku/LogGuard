@@ -1,0 +1,63 @@
+LOGGUARD | Revisión de posibles intentos de fuerza bruta
+
+Empieza aquí
+1. Extrae el ZIP completo en una carpeta privada que no se sincronice con la nube.
+2. Si tienes Python 3.10 o posterior, abre una terminal en esa carpeta.
+   En Windows escribe     py Revisar.py
+   En Linux escribe       python3 Revisar.py
+3. Pulsa Enter para autorizar la consulta local de las últimas 24 horas.
+   Se abre un informe HTML en el navegador. También se guarda en reports.
+   Si el navegador no se abre, abre el archivo indicado en la terminal.
+   El informe contiene datos privados (cuentas, direcciones IP, horas y equipos).
+   No publiques los informes ni los archivos de registro en GitHub.
+4. Deja vacío el campo IP para revisar todos los orígenes. Usa el filtro para
+   investigar una dirección que hayas visto en la lista de eventos.
+
+Si no tienes Python
+Abre LogGuard.html en Chrome, Firefox o Edge. Selecciona Windows o Linux para
+leer las instrucciones de exportación. El navegador solo lee lo que le entregas.
+No necesitas instalar una extensión ni enviar tus registros a ningún sitio.
+
+Interpreta los resultados
+• Ejemplo ficticio. Solo sirve para aprender a usar la interfaz.
+• Sin datos. El análisis carece de información para esa dirección o periodo.
+• Sin alertas. Ninguna secuencia visible cumple la regla. Puede haber otros riesgos.
+• Riesgo medio. Cinco fallos para una cuenta desde el mismo origen en un máximo
+  de cinco minutos. Un acceso correcto intermedio reinicia el recuento.
+• Riesgo alto. Tras esos fallos hubo un acceso correcto para la misma cuenta,
+  origen y equipo en los cinco minutos posteriores al último fallo.
+• Las contraseñas guardadas antiguas y los errores de escritura provocan avisos.
+  Comprueba si reconoces los horarios y la cuenta. Una IP puede ser compartida.
+  Si desconoces el éxito, revisa las sesiones, cambia la contraseña desde un
+  dispositivo de confianza y contacta con el responsable del equipo.
+
+Cobertura
+En Windows 10/11 se leen eventos 4625 y 4624 del registro Seguridad mediante
+Get-WinEvent con los permisos actuales. Se contemplan los tipos 2, 3, 7, 8, 10,
+11, 12 y 13. Se agrupan por equipo, dominio, cuenta y origen. Si el dominio
+se registra de forma diferente puede que no se vincule el éxito. Los eventos
+locales 2, 7, 11 y 13 sin IP se separan de los orígenes de red. Se excluyen
+los eventos remotos sin IP utilizable. Si no tienes acceso al registro,
+solicita una exportación autorizada a la persona que administra el equipo.
+
+En Linux se analiza SSH de OpenSSH con journalctl. No cubre inicios de sesión
+gráficos locales. Los registros deben llevar fecha ISO con zona, equipo y mensaje
+de sshd, sshd-session o sshd-auth. Un archivo sin año ni zona no es compatible.
+El lanzador usa las 10 000 entradas más recientes del intervalo, como máximo.
+Se necesita auditoría habilitada y acceso a los datos conservados.
+Los informes son instantáneas. Ejecuta otra vez Revisar.py para actualizarlos.
+Volver al inicio limpia la vista, pero conserva el archivo guardado en el disco.
+
+En modo manual puedes importar XML de Seguridad, registros SSH o este CSV simple
+por equipo con una columna destination_ip opcional. Tamaño máximo de 32 MB.
+timestamp,ip,username,status
+2026-07-15T10:00:01Z,192.0.2.15,demo,FAILED
+2026-07-15T10:00:25Z,192.0.2.15,demo,SUCCESS
+
+Comprobación sin actividad real
+Abre LogGuard.html y pulsa Ver ejemplo. Debes ver 19 eventos y dos alertas.
+Filtra por 192.0.2.15 para ver 6 eventos y una alerta alta. Prueba 198.51.100.8
+para ver una media y 203.0.113.77 para ver que faltan datos. Ver todas recupera
+el conjunto. Guardar reporte JSON exporta el resumen de la selección.
+Las pruebas del lanzador se ejecutan desde esta carpeta con
+python -m unittest discover -s tests -p test_revision.py

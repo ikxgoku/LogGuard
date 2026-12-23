@@ -1,0 +1,9 @@
+/bin/
+/obj/
+*.exe
+*.pdb
+*.user
+*.evtx
+*.xml
+LogGuard-*.txt
+LogGuard-*.json

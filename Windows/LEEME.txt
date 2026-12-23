@@ -1,0 +1,36 @@
+LogGuard 0.2 para Windows | Versión de prueba
+
+Extrae el ZIP y abre LogGuard.exe. Aparecerá el menú Elige un modo.
+Pulsa Modos para volver al menú y terminar la revisión en curso.
+
+1. Abrir modo PC
+
+Pulsa Analizar mi PC para consultar las últimas 24 horas del registro de
+Seguridad de Windows. No hace falta escribir tu IP ni abrir el Visor de
+eventos. Con Ver ejemplo puedes probar con datos ficticios.
+
+Una alerta indica cinco fallos en cinco minutos para la misma cuenta, origen y
+equipo. El riesgo sube si se registra un éxito en los cinco minutos siguientes
+al último fallo. Esto no demuestra que alguien haya entrado sin tu permiso.
+Guarda el informe en una carpeta privada solo si lo necesitas.
+
+2. Revisar mis cuentas
+
+Elige Google y Gmail, Banca en línea, Redes sociales u Otro servicio.
+Comprueba en la aplicación oficial lo que indica cada paso. Marca Todo en
+orden, Tengo dudas o la opción que describe el problema. Pulsa Resumen para
+ver qué hacer primero. Si no tienes información suficiente, elige Tengo dudas.
+
+Cada categoría conserva sus propias respuestas mientras estás en este modo.
+Para otra cuenta del mismo tipo, pulsa Nueva revisión. Volver a Modos borra
+las respuestas de todas las categorías. No aparecen en el informe de PC.
+
+La guía se basa en tus respuestas. LogGuard no entra en tu cuenta, no cambia
+permisos y no cierra sesiones. Nunca introduzcas contraseñas, PIN ni códigos
+en LogGuard. En banca usa exclusivamente la app o el teléfono oficial del banco.
+
+Windows 10 actualizado o Windows 11 con .NET Framework 4.7.2 o posterior.
+Solo el análisis directo de PC necesita permiso de lectura de Seguridad.
+Si se deniega, consulta a quien administra el equipo. El resultado depende
+de los eventos que Windows haya registrado y conservado.
+Compilación de prueba sin firma digital. Mantén activas las protecciones de Windows.
